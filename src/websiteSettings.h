@@ -20,7 +20,7 @@
 #include <QMap>
 #include <QObject>
 #include <QUrl>
-#include <QtQml/qqmlregistration.h>
+#include <QtQml/qqml.h>
 
 // Store website settings
 class WebsiteSettings : public QObject

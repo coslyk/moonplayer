@@ -19,7 +19,7 @@
 
 #include <QObject>
 #include <QUrl>
-#include <QtQml/qqmlregistration.h>
+#include <QtQml/qqml.h>
 
 class Utils : public QObject
 {

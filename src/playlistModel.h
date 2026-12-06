@@ -19,7 +19,7 @@
 
 #include <QAbstractListModel>
 #include <QUrl>
-#include <QtQml/qqmlregistration.h>
+#include <QtQml/qqml.h>
 
 class PlaylistModel : public QAbstractListModel
 {

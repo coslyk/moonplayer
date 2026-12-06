@@ -20,7 +20,7 @@
 #include <QObject>
 #include <QProcess>
 #include <functional>
-#include <QtQml/qqmlregistration.h>
+#include <QtQml/qqml.h>
 
 // Show dialogs in QML
 class Dialogs : public QObject

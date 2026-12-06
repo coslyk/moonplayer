@@ -20,7 +20,7 @@
 #include <QObject>
 #include <QtQuick/QQuickFramebufferObject>
 #include <QQuickWindow>
-#include <QtQml/qqmlregistration.h>
+#include <QtQml/qqml.h>
 
 #include "mpv.hpp"
 
