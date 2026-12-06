@@ -214,11 +214,11 @@ void MpvObject::open(const QUrl& fileUrl, const QUrl& danmakuUrl, const QUrl& au
         m_mpv.set_option("user-agent", NetworkAccessManager::instance()->userAgentOf(fileUrl).constData());
 
         // set proxy
-        NetworkAccessManager::ProxyType proxyType = (NetworkAccessManager::ProxyType) settings.value("network/proxy_type").toInt();
+        NetworkAccessManager::ProxyType proxyType = (NetworkAccessManager::ProxyType) settings.value(QStringLiteral("network/proxy_type")).toInt();
         bool proxyForParseOnly = settings.value(QStringLiteral("network/proxy_only_for_parsing"), false).toBool();
         if (!proxyForParseOnly && proxyType == NetworkAccessManager::HTTP_PROXY)
         {
-            QByteArray proxy = QByteArrayLiteral("http://") + settings.value("network/proxy").toByteArray();
+            QByteArray proxy = QByteArrayLiteral("http://") + settings.value(QStringLiteral("network/proxy")).toByteArray();
             m_mpv.set_option("http-proxy", proxy.constData());
         }
         else
