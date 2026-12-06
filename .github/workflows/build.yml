@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-2022, ubuntu-22.04, macos-15-intel]
+        os: [windows-2022, ubuntu-22.04]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -35,28 +35,11 @@ jobs:
             mingw-w64-ucrt-x86_64-curl
             mingw-w64-ucrt-x86_64-7zip
 
-      - name: Install Qt
-        if: matrix.os == 'macos-15-intel'
-        uses: jurplel/install-qt-action@v4
-        with:
-          version: '6.5.*'
-
       - name: Install Linux dependencies
         if: matrix.os == 'ubuntu-22.04'
         run: |-
           sudo apt-get update
           sudo apt-get install -y debhelper cmake qt6-base-dev qt6-base-private-dev qt6-declarative-dev qt6-tools-dev qt6-tools-dev-tools qt6-l10n-tools libgl-dev libmpv-dev libcurl4-openssl-dev libssl-dev
-
-      - name: Install macOS dependencies
-        if: matrix.os == 'macos-15-intel'
-        env:
-          HOMEBREW_NO_AUTO_UPDATE: 1
-          HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK: 1
-        run: |-
-          brew tap coslyk/mpv
-          brew trust coslyk/mpv
-          brew update
-          brew install openssl mpv-moonplayer freetype double-conversion icu4c jasper jpeg libb2 libtiff pcre2
 
       - name: Build on Windows
         if: matrix.os == 'windows-2022'
@@ -68,12 +51,6 @@ jobs:
       - name: Build Debian package
         if: matrix.os == 'ubuntu-22.04'
         run: dpkg-buildpackage -us -uc -b
-
-      - name: Build on macOS
-        if: matrix.os == 'macos-15-intel'
-        run: |-
-          cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_POLICY_VERSION_MINIMUM=3.5 .
-          cmake --build . --config Release
 
       - name: Deploy on Windows
         if: matrix.os == 'windows-2022'
@@ -89,18 +66,13 @@ jobs:
         if: matrix.os == 'ubuntu-22.04'
         run: sh scripts/deploy-ubuntu-22.04.sh
 
-      - name: Deploy on macOS
-        if: matrix.os == 'macos-15-intel'
-        run: ./scripts/deploy-macos.sh
-
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
           name: my-artifact
           path: |
-            MoonPlayer_*.exe
-            MoonPlayer_*.deb
-            MoonPlayer_*.zip
+            MoonPlayer*.exe
+            moonplayer*.deb
 
   publish:
     runs-on: ubuntu-latest
