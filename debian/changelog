@@ -1,4 +1,4 @@
-moonplayer (4.3-1~focal) focal; urgency=medium
+moonplayer (4.3-1~jammy) jammy; urgency=medium
 
   * Automated build on Github Actions
 

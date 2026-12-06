@@ -8,35 +8,46 @@ jobs:
   builds:
     strategy:
       matrix:
-        os: [windows-2019, ubuntu-20.04, macos-11]
+        os: [windows-2022, ubuntu-22.04, macos-15-intel]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
         with:
           submodules: true
 
+      - name: Install MSYS2 dependencies
+        if: matrix.os == 'windows-2022'
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-qt6-base
+            mingw-w64-ucrt-x86_64-qt6-declarative
+            mingw-w64-ucrt-x86_64-qt6-tools
+            mingw-w64-ucrt-x86_64-qt6-translations
+            mingw-w64-ucrt-x86_64-mpv
+            mingw-w64-ucrt-x86_64-ffmpeg
+            mingw-w64-ucrt-x86_64-curl
+            mingw-w64-ucrt-x86_64-7zip
+
       - name: Install Qt
-        uses: jurplel/install-qt-action@v3
+        if: matrix.os == 'macos-15-intel'
+        uses: jurplel/install-qt-action@v4
         with:
           version: '6.5.*'
 
-      - name: Enable MSVC commands
-        if: matrix.os == 'windows-2019'
-        uses: ilammy/msvc-dev-cmd@v1
-
-      - name: Install MPV on Windows
-        if: matrix.os == 'windows-2019'
-        shell: cmd
-        run: scripts\win-install-mpv.bat
-
       - name: Install Linux dependencies
-        if: matrix.os == 'ubuntu-20.04'
+        if: matrix.os == 'ubuntu-22.04'
         run: |-
           sudo apt-get update
-          sudo apt-get install -y ffmpeg libmpv-dev libcurl4-openssl-dev libssl-dev libxkbcommon-x11-0 libxcb-cursor0
+          sudo apt-get install -y debhelper cmake qt6-base-dev qt6-base-private-dev qt6-declarative-dev qt6-tools-dev qt6-l10n-tools libmpv-dev libcurl4-openssl-dev libssl-dev
 
       - name: Install macOS dependencies
-        if: matrix.os == 'macos-11'
+        if: matrix.os == 'macos-15-intel'
         env:
           HOMEBREW_NO_AUTO_UPDATE: 1
           HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK: 1
@@ -45,31 +56,48 @@ jobs:
           brew update
           brew install openssl mpv-moonplayer freetype double-conversion icu4c jasper jpeg libb2 libtiff pcre2
 
-      - name: Build
-        shell: bash
-        env:
-          RUNNING_OS: ${{ matrix.os }}
+      - name: Build on Windows
+        if: matrix.os == 'windows-2022'
+        shell: msys2 {0}
         run: |-
-          if [ "$RUNNING_OS" -eq "windows-2019" ]; then
-            cmake -A x64 .
-          else
-            cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr .
-          fi
+          cmake -G Ninja -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5 .
+          cmake --build build
+
+      - name: Build Debian package
+        if: matrix.os == 'ubuntu-22.04'
+        run: dpkg-buildpackage -us -uc -b
+
+      - name: Build on macOS
+        if: matrix.os == 'macos-15-intel'
+        run: |-
+          cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr .
           cmake --build . --config Release
 
-      - name: Deploy
-        shell: bash
-        env:
-          RUNNING_OS: ${{ matrix.os }}
-        run: ./scripts/deploy-${RUNNING_OS}.sh
+      - name: Deploy on Windows
+        if: matrix.os == 'windows-2022'
+        shell: msys2 {0}
+        run: bash scripts/deploy-windows.sh
+
+      - name: Create Windows installer
+        if: matrix.os == 'windows-2022'
+        shell: cmd
+        run: iscc scripts\win_installer.iss && move /Y scripts\Output\mysetup.exe MoonPlayer_win_x64.exe
+
+      - name: Deploy on Linux
+        if: matrix.os == 'ubuntu-22.04'
+        run: sh scripts/deploy-ubuntu-22.04.sh
+
+      - name: Deploy on macOS
+        if: matrix.os == 'macos-15-intel'
+        run: ./scripts/deploy-macos.sh
 
       - name: Upload artifacts
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: my-artifact
           path: |
             MoonPlayer_*.exe
-            MoonPlayer-*.AppImage
+            MoonPlayer_*.deb
             MoonPlayer_*.zip
 
   publish:
@@ -77,10 +105,10 @@ jobs:
     needs: builds
     steps:
       - name: Download artifacts
-        uses: actions/download-artifact@v3
+        uses: actions/download-artifact@v4
         with:
           name: my-artifact
-          
+
       - name: Upload packages
         shell: bash
         env:
