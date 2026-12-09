@@ -26,8 +26,8 @@ QList <FileDownloader *> DownloaderItem::s_waiting;
 std::atomic<int> DownloaderItem::s_threadCount(0);
 
 
-DownloaderItem::DownloaderItem(const QString& filepath, const QList<QUrl>& urls, const QUrl& danmkauUrl, bool isDash, QObject* parent) :
-    DownloaderAbstractItem(filepath, danmkauUrl, parent),
+DownloaderItem::DownloaderItem(const QString& filepath, const QList<QUrl>& urls, const QUrl& danmakuUrl, bool isDash, QObject* parent) :
+    DownloaderAbstractItem(filepath, danmakuUrl, parent),
     m_process(nullptr),
     m_finished(0),
     m_total(urls.length()),
@@ -36,10 +36,7 @@ DownloaderItem::DownloaderItem(const QString& filepath, const QList<QUrl>& urls,
     // Create tempdir
     QString tempPath = QDir::tempPath() + QLatin1Char('/')  + name();
     m_tempDir = QDir(tempPath);
-    if (!m_tempDir.exists())
-    {
-        m_tempDir.mkpath(tempPath);
-    }
+    m_tempDir.mkpath(tempPath);
     
     // Start task
     QString fileSuffix = filepath.section(QLatin1Char('.'), -1);
@@ -70,31 +67,29 @@ DownloaderItem::DownloaderItem(const QString& filepath, const QList<QUrl>& urls,
             s_threadCount--;
             continueWaitingItems();
 
+            if (++m_finished != m_total)
+                return;
+
             // Concat video clips
-            if (++m_finished == m_total)
+            if (m_total > 1)
             {
-                if (m_total > 1)
-                {
-                    concatVideos();
-                }
-                else
-                {
-                    setState(FINISHED);
-                }   
+                concatVideos();
+            }
+            else
+            {
+                setState(FINISHED);
             }
         });
 
         // Pause all items when one emits paused()
-        connect(item, &FileDownloader::paused, [this]() {
-            pause();
-        });
+        connect(item, &FileDownloader::paused, this, &DownloaderItem::pause);
 
         // Update download progress
         connect(item, &FileDownloader::progressChanged, [this](int) {
             int progress = m_finished * 100;
-            for (const auto& item : m_downloading)
+            for (const FileDownloader* downloader : m_downloading)
             {
-                progress += item->progress();
+                progress += downloader->progress();
             }
             progress /= m_total;
             setProgress(progress);
@@ -158,12 +153,11 @@ void DownloaderItem::stop()
     }
 
     // Remove waiting items from waiting list
-    auto waitings = children();
-    for (const auto& waitingItem : waitings)
+    for (QObject* item : children())
     {
-        s_waiting.removeOne(reinterpret_cast<FileDownloader *>(waitingItem));
-        waitingItem->disconnect();
-        waitingItem->deleteLater();
+        s_waiting.removeOne(reinterpret_cast<FileDownloader *>(item));
+        item->disconnect();
+        item->deleteLater();
     }
 
     setState(CANCELED);
@@ -229,7 +223,7 @@ void DownloaderItem::concatVideos()
         // Set mode to concat
         args << QStringLiteral("-y") << QStringLiteral("-f") << QStringLiteral("concat");
 
-        // Set save level
+        // Disable safe mode
         args << QStringLiteral("-safe") << QStringLiteral("0");
 
         // Set input
@@ -243,7 +237,7 @@ void DownloaderItem::concatVideos()
     m_process = new QProcess(this);
     m_process->setWorkingDirectory(m_tempDir.absolutePath());
     connect(m_process, SIGNAL(finished(int)), this, SLOT(onConcatFinished(int)));
-    connect(m_process, &QProcess::errorOccurred, [=]() { qDebug() << "FFMpeg ERROR: " << m_process->errorString(); });
+    connect(m_process, &QProcess::errorOccurred, [this]() { qDebug() << "FFMpeg ERROR: " << m_process->errorString(); });
     m_process->start(ffmpegFilePath(), args, QProcess::ReadOnly);
 }
 

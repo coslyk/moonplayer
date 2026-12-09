@@ -17,11 +17,10 @@
 import QtQuick 2.7
 import QtQuick.Controls 2.3
 import QtQuick.Layouts 1.3
-import com.github.coslyk.moonplayer 1.0
 
 Dialog {
-    id: consoleDialog
-    
+    id: shortcutsDialog
+
     width: 600
     height: 450
     title: qsTr("Shortcuts")

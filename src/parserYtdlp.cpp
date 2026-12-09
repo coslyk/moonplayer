@@ -79,13 +79,7 @@ void ParserYtdlp::parseOutput()
 
     QJsonParseError json_error;
     QJsonObject root = QJsonDocument::fromJson(output, &json_error).object();
-    if (json_error.error != QJsonParseError::NoError)
-    {
-        showErrorDialog(QString::fromUtf8(m_process.readAllStandardError()));
-        return;
-    }
-
-    if (!root.contains(QStringLiteral("formats")))
+    if (json_error.error != QJsonParseError::NoError || !root.contains(QStringLiteral("formats")))
     {
         showErrorDialog(QString::fromUtf8(m_process.readAllStandardError()));
         return;
@@ -106,15 +100,17 @@ void ParserYtdlp::parseOutput()
         // DASH Audio
         if (item[QStringLiteral("vcodec")].toString() == QStringLiteral("none"))
         {
-            if (item[QStringLiteral("ext")].toString() == QStringLiteral("webm") && item[QStringLiteral("asr")].toInt() > bestWebmAudioAsr)
+            const QString ext = item[QStringLiteral("ext")].toString();
+            const int asr = item[QStringLiteral("asr")].toInt();
+            if (ext == QStringLiteral("webm") && asr > bestWebmAudioAsr)
             {
                 convertToStream(item, bestWebmAudio);
-                bestWebmAudioAsr = item[QStringLiteral("asr")].toInt();
+                bestWebmAudioAsr = asr;
             }
-            else if (item[QStringLiteral("ext")].toString() == QStringLiteral("m4a") && item[QStringLiteral("asr")].toInt() > bestMp4AudioAsr)
+            else if (ext == QStringLiteral("m4a") && asr > bestMp4AudioAsr)
             {
                 convertToStream(item, bestMp4Audio);
-                bestMp4AudioAsr = item[QStringLiteral("asr")].toInt();
+                bestMp4AudioAsr = asr;
             }
         }
         // Videos

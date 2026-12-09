@@ -17,7 +17,6 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
-import QtQuick.Controls.Material
 import com.github.coslyk.moonplayer
 
 Item {
@@ -25,6 +24,14 @@ Item {
 
     signal openFileRequested()
     signal openUrlRequested()
+
+    function itemColor(index) {
+        if (index === listView.currentIndex)
+            return SkinColor.listItemSelected;
+        if (index === PlaylistModel.playingIndex)
+            return SkinColor.listItemCurrentActive;
+        return "transparent";
+    }
 
     GridLayout {
         anchors.fill: parent
@@ -51,7 +58,7 @@ Item {
                     height: 20
                     radius: 4
                     clip: true
-                    color: index == listView.currentIndex ? SkinColor.listItemSelected: (index == PlaylistModel.playingIndex ? SkinColor.listItemCurrentActive : "transparent")
+                    color: itemColor(index)
                     Label { text: title }
                     MouseArea {
                         anchors.fill: parent

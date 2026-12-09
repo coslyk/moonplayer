@@ -16,7 +16,6 @@
 
 #include "danmakuLoader.h"
 #include "accessManager.h"
-#include <QFont>
 #include <QGuiApplication>
 #include <QNetworkReply>
 #include <QNetworkRequest>
@@ -41,20 +40,18 @@ void DanmakuLoader::start(const QUrl& srcUrl, int width, int height)
 {
     QScreen *screen = QGuiApplication::primaryScreen();
     Q_ASSERT(screen != nullptr);
-    QRect screenGeometry = screen->geometry();
-    int screenWidth = screenGeometry.width();
-    int screenHeight = screenGeometry.height();
+    const QSize screenSize = screen->size();
 
     // Set video size
-    if (height > screenHeight)
+    if (height > screenSize.height())
     {
-        m_height = screenHeight;
-        m_width = width * screenHeight / height;
+        m_height = screenSize.height();
+        m_width = width * screenSize.height() / height;
     }
-    else if (width > screenWidth)
+    else if (width > screenSize.width())
     {
-        m_height = height * screenWidth / width;
-        m_width = screenWidth;
+        m_height = height * screenSize.width() / width;
+        m_width = screenSize.width();
     }
     else
     {
@@ -62,7 +59,7 @@ void DanmakuLoader::start(const QUrl& srcUrl, int width, int height)
         m_height = height;
     }
     
-    //another task is running?
+    // Cancel the previous request if one is still running
     if (m_reply != nullptr)
     {
         m_reply->disconnect();

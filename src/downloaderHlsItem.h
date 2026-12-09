@@ -27,9 +27,9 @@ class DownloaderHlsItem : public DownloaderAbstractItem
 public:
     DownloaderHlsItem(const QString& filepath, const QUrl& url, const QUrl& danmakuUrl = QUrl(), QObject* parent = nullptr);
     ~DownloaderHlsItem();
-    virtual void pause(void) override;
-    virtual void start(void) override;
-    virtual void stop(void) override;
+    void pause(void) override;
+    void start(void) override;
+    void stop(void) override;
 
 private:
     QProcess m_process;

@@ -55,18 +55,10 @@ Window
             if (window.visibility == Window.FullScreen)
                 return;
             window.showNormal();
-            if (videoSize.width > 0) {
-                if (videoSize.width > Screen.desktopAvailableWidth)
-                    window.width = Screen.desktopAvailableWidth;
-                else
-                    window.width = videoSize.width;
-            }
-            if (videoSize.height > 0) {
-                if (videoSize.height > Screen.desktopAvailableHeight)
-                    window.height = Screen.desktopAvailableHeight;
-                else
-                    window.height = videoSize.height;
-            }
+            if (videoSize.width > 0)
+                window.width = Math.min(videoSize.width, Screen.desktopAvailableWidth);
+            if (videoSize.height > 0)
+                window.height = Math.min(videoSize.height, Screen.desktopAvailableHeight);
             window.x = (Screen.width - window.width) / 2;
             window.y = (Screen.height - window.height) / 2;
         }
@@ -189,13 +181,12 @@ Window
 
     // Open file by drag
     DropArea {
-        id: dropArea
         anchors.fill: parent
         onDropped: {
-            var url = drop.urls[0];
-            if (url.toString().endsWith(".srt") || url.toString().endsWith(".ass")) {
-                mpv.addSubtitle(url);
-            } else{
+            var url = drop.urls[0].toString();
+            if (url.endsWith(".srt") || url.endsWith(".ass")) {
+                mpv.addSubtitle(drop.urls[0]);
+            } else {
                 PlaylistModel.addLocalFiles(drop.urls);
             }
         }
@@ -348,7 +339,7 @@ Window
 
     Shortcut {
         sequence: "Esc"
-        onActivated: if (window.visibility == Window.FullScreen) showNormal();
+        onActivated: if (window.visibility == Window.FullScreen) window.showNormal();
     }
 
     Shortcut {

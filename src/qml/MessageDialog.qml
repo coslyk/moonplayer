@@ -16,7 +16,6 @@
  
 import QtQuick 2.7
 import QtQuick.Controls 2.3
-import QtQuick.Layouts 1.3
 import com.github.coslyk.moonplayer 1.0
 
 Dialog {
@@ -30,7 +29,6 @@ Dialog {
         id: label
         anchors.fill: parent
         wrapMode: Text.WordWrap
-        Layout.fillWidth: true
     }
 
     Connections {

@@ -49,16 +49,19 @@ void ParserLux::runParserFull(const QUrl &url, bool parsePlaylist)
         (NetworkAccessManager::ProxyType) settings.value(QStringLiteral("network/proxy_type")).toInt();
     QString proxy = settings.value(QStringLiteral("network/proxy")).toString();
 
+    QString proxyUrl;
     if (!proxy.isEmpty() && proxyType == NetworkAccessManager::HTTP_PROXY)
     {
-        QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
-        env.insert(QStringLiteral("HTTP_PROXY"), QStringLiteral("http://%1/").arg(proxy));
-        m_process.setProcessEnvironment(env);
+        proxyUrl = QStringLiteral("http://%1/").arg(proxy);
     }
     else if (!proxy.isEmpty() && proxyType == NetworkAccessManager::SOCKS5_PROXY)
     {
+        proxyUrl = QStringLiteral("socks5://%1/").arg(proxy);
+    }
+    if (!proxyUrl.isEmpty())
+    {
         QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
-        env.insert(QStringLiteral("HTTP_PROXY"), QStringLiteral("socks5://%1/").arg(proxy));
+        env.insert(QStringLiteral("HTTP_PROXY"), proxyUrl);
         m_process.setProcessEnvironment(env);
     }
 
@@ -70,7 +73,6 @@ void ParserLux::runParserFull(const QUrl &url, bool parsePlaylist)
     if (parsePlaylist) {
         args << QStringLiteral("-p");
     }
-    m_url = url;
     m_parsePlaylist = parsePlaylist;
     args << url.toString();
     m_process.start(userResourcesPath() + QStringLiteral("/lux"), args, QProcess::ReadOnly);
@@ -145,10 +147,10 @@ void ParserLux::parseEpisode(QJsonObject episode)
     }
 
     // get all available streams
-    QJsonObject streams = episode[QStringLiteral("streams")].toObject();
-    for (auto i = streams.constBegin(); i != streams.constEnd(); i++)
+    const QJsonObject streams = episode[QStringLiteral("streams")].toObject();
+    for (const auto &streamValue : streams)
     {
-        QJsonObject item = i.value().toObject();
+        QJsonObject item = streamValue.toObject();
 
         // Basic stream infos
         Stream stream;

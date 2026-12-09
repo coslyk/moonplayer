@@ -63,7 +63,7 @@ void Dialogs::selectionDialog(const QString &title, const QStringList& items, st
 {
     m_selectionCb = std::move(callback);
     // Avoid showing dialog during previous dialog is closing
-    QTimer::singleShot(500, [=] {
+    QTimer::singleShot(500, [this, title, items, checkboxText] {
         emit selectionStarted(title, items, checkboxText);
     });
 }

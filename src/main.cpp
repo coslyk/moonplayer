@@ -16,25 +16,22 @@
 
 #include <QCoreApplication>
 #include <QDir>
+#include <QLocale>
 #include <QTimer>
 #include <QTranslator>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
+#include <QQuickWindow>
 #include <QSettings>
+#include <QUrl>
 #include <clocale>
+#include <cstring>
 #include "accessManager.h"
 #include "application.h"
-#include "clipboard.h"
-#include "dialogs.h"
 #include "downloader.h"
-#include "downloaderAbstractItem.h"
-#include "mpvObject.h"
-#include "playlistModel.h"
 #include "platform/graphics.h"
 #include "platform/paths.h"
 #include "plugin.h"
-#include "utils.h"
-#include "websiteSettings.h"
 
 int main(int argc, char *argv[])
 {
@@ -120,7 +117,7 @@ int main(int argc, char *argv[])
     context->setContextProperty(QStringLiteral("plugins"), QVariant::fromValue(Plugin::loadPlugins()));
     
     // Update downloader model
-    QObject::connect(downloader, &Downloader::modelUpdated, [=]() {
+    QObject::connect(downloader, &Downloader::modelUpdated, [context, downloader]() {
         context->setContextProperty(QStringLiteral("downloaderModel"), QVariant::fromValue(downloader->model()));
     });
 
@@ -132,7 +129,7 @@ int main(int argc, char *argv[])
 
     // Open files from arguments
     // Wait 0.5s to ensure OpenGL is loaded
-    QTimer::singleShot(500, [&]() {
+    QTimer::singleShot(500, [&app]() {
         app.processFileLists();
     });
     

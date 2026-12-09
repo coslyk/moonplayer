@@ -30,7 +30,7 @@ void JSAPIObject::get_post_content(const QString& url, const QByteArray &content
 {
     Q_ASSERT(NetworkAccessManager::instance() != nullptr);
 
-    QNetworkRequest request = QNetworkRequest(url);
+    QNetworkRequest request(url);
     QNetworkReply *reply;
     if (postData.isEmpty())
     {
@@ -63,8 +63,7 @@ void JSAPIObject::get_post_content(const QString& url, const QByteArray &content
         }
 
         // Call callback function
-        QJSValue func = callbackFunc;
-        QJSValue retVal = func.call({ QString::fromUtf8(reply->readAll()) });
+        QJSValue retVal = callbackFunc.call({ QString::fromUtf8(reply->readAll()) });
         if (retVal.isError())
             emit jsError(retVal);
     });
@@ -97,7 +96,7 @@ void JSAPIObject::get_text(const QString& msg, const QString& defaultValue, cons
 {
     Q_ASSERT(Dialogs::instance() != nullptr);
     Dialogs::instance()->textInputDialog(msg, [=](const QString& text) {
-        QJSValue retVal = QJSValue(callbackFunc).call({ text });
+        QJSValue retVal = callbackFunc.call({ text });
         if (retVal.isError()) {
             emit jsError(retVal);
         }

@@ -157,7 +157,7 @@ void PlaylistModel::removeItem(int index)
 
 void PlaylistModel::clear()
 {
-    if (m_titles.count() == 0)
+    if (m_titles.isEmpty())
         return;
     beginRemoveRows(QModelIndex(), 0, m_titles.count() - 1);
     m_titles.clear();
@@ -199,13 +199,9 @@ int PlaylistModel::rowCount(const QModelIndex& parent) const
 
 QVariant PlaylistModel::data(const QModelIndex& index, int role) const
 {
-    int row = index.row();
-    switch (role) {
-        case TitleRole:
-            return m_titles[row];
-        default:
-            return QVariant();
-    }
+    if (role == TitleRole)
+        return m_titles[index.row()];
+    return QVariant();
 }
 
 QHash<int, QByteArray> PlaylistModel::roleNames() const

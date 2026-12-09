@@ -84,16 +84,12 @@ MouseArea {
         if (mouseY > window.height - 8) activeEdges |= Qt.BottomEdge;
         moveable = (activeEdges === 0);
 
-        // Use system native move & resize on Windows / Linux
-        if (Qt.platform.os !== "osx") {
-            if (activeEdges !== 0) {
-                window.startSystemResize(activeEdges);
-            }
-        }
-        // Use software move & resize on macOS
-        else {
+        // Use system native resize on Windows / Linux, software move & resize on macOS
+        if (Qt.platform.os === "osx") {
             lastMouseX = mouseX;
             lastMouseY = mouseY;
+        } else if (activeEdges !== 0) {
+            window.startSystemResize(activeEdges);
         }
     }
 
@@ -139,8 +135,8 @@ MouseArea {
             }
         }
 
-        // Use system native move & resize on Qt >= 5.15
-        if (window.startSystemMove !== undefined && Qt.platform.os !== "osx") {
+        // Windows / Linux use system native move & resize, macOS uses the software fallback below
+        if (Qt.platform.os !== "osx") {
             return;
         }
 
@@ -181,7 +177,7 @@ MouseArea {
         interval: 2000
         onTriggered: {
             // Do not hide if mouse is pressed or sidebar is open
-            if (mouseArea.pressed === true || sidebar.visible) {
+            if (mouseArea.pressed || sidebar.visible) {
                 return;
             }
 

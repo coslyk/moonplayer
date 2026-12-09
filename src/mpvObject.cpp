@@ -16,7 +16,6 @@
 
 #include "mpvObject.h"
 #include <stdexcept>
-#include <clocale>
 
 #include <QDebug>
 #include <QDir>
@@ -174,8 +173,9 @@ MpvObject::MpvObject(QQuickItem * parent) : QQuickFramebufferObject(parent)
     m_mpv.set_option("hwdec", "videotoolbox");
     
 #elif defined(Q_OS_WIN)
-    if (QSysInfo::productVersion() == QStringLiteral("8.1") || QSysInfo::productVersion() == QStringLiteral("10") ||
-        QSysInfo::productVersion() == QStringLiteral("11"))
+    const QString productVersion = QSysInfo::productVersion();
+    if (productVersion == QStringLiteral("8.1") || productVersion == QStringLiteral("10") ||
+        productVersion == QStringLiteral("11"))
     {
         m_mpv.set_option("hwdec", "d3d11va");
         m_mpv.set_option("gpu-context", "d3d11");
@@ -202,11 +202,17 @@ MpvObject::MpvObject(QQuickItem * parent) : QQuickFramebufferObject(parent)
 void MpvObject::open(const QUrl& fileUrl, const QUrl& danmakuUrl, const QUrl& audioTrack)
 {
     Q_ASSERT(NetworkAccessManager::instance() != nullptr);
-    QSettings settings;
-    
+
+    // Reset network parameters that depend on the file being opened
+    m_mpv.set_option("stream-lavf-o", "");
+    m_mpv.set_option("force-seekable", false);
+    m_mpv.set_option("http-proxy", "");
+
     // set network parameters
     if (!fileUrl.isLocalFile())
     {
+        QSettings settings;
+
         // set referer
         m_mpv.set_option("referrer", NetworkAccessManager::instance()->refererOf(fileUrl).constData());
 
@@ -221,10 +227,6 @@ void MpvObject::open(const QUrl& fileUrl, const QUrl& danmakuUrl, const QUrl& au
             QByteArray proxy = QByteArrayLiteral("http://") + settings.value(QStringLiteral("network/proxy")).toByteArray();
             m_mpv.set_option("http-proxy", proxy.constData());
         }
-        else
-        {
-            m_mpv.set_option("http-proxy", "");
-        }
 
         /* Some websites does not allow "Range" option in http request header.
          * To hack these websites, we force ffmpeg/libav to set the stream unseekable.
@@ -235,19 +237,8 @@ void MpvObject::open(const QUrl& fileUrl, const QUrl& danmakuUrl, const QUrl& au
             m_mpv.set_option("stream-lavf-o", "seekable=0");
             m_mpv.set_option("force-seekable", true);
         }
-        else
-        {
-            m_mpv.set_option("stream-lavf-o", "");
-            m_mpv.set_option("force-seekable", false);
-        }
     }
-    else
-    {
-        m_mpv.set_option("stream-lavf-o", "");
-        m_mpv.set_option("force-seekable", false);
-        m_mpv.set_option("http-proxy", "");
-    }
-    
+
     QByteArray fileuri_str = (fileUrl.isLocalFile() ? fileUrl.toLocalFile() : fileUrl.toString()).toUtf8();
     const char *args[] = {"loadfile", fileuri_str.constData(), nullptr};
     m_mpv.command_async(args);
@@ -412,9 +403,7 @@ void MpvObject::onMpvEvent()
     while (true)
     {
         const mpv_event *event = m_mpv.wait_event();
-        if (event == NULL)
-            break;
-        if (event->event_id == MPV_EVENT_NONE)
+        if (event == nullptr || event->event_id == MPV_EVENT_NONE)
             break;
 
         switch (event->event_id)
@@ -560,14 +549,15 @@ void MpvObject::onMpvEvent()
             
             else if (strcmp(prop->name, "track-list") == 0) // Read tracks info
             {
-                m_subtitles.clear();
-                m_audioTracks.clear();
-                for (const auto& track : propValue)
-                {
-                    try
+                auto readTracks = [](const Mpv::Node& trackList, const char* type, QStringList& tracks) {
+                    tracks.clear();
+                    for (const auto& track : trackList)
                     {
-                        if (track["type"] == "sub") // Subtitles
+                        try
                         {
+                            if (!(track["type"] == type))
+                                continue;
+
                             int64_t id = track["id"];
                             QString title;
                             try
@@ -576,51 +566,29 @@ void MpvObject::onMpvEvent()
                             }
                             catch (std::exception&)
                             {
-                                title = tr("Untitled ") + QString::number(id);
+                                title = MpvObject::tr("Untitled ") + QString::number(id);
                             }
 
-                            if (m_subtitles.count() <= id)
+                            if (tracks.count() <= id)
                             {
-                                for (int j = m_subtitles.count(); j < id; j++)
-                                    m_subtitles.append(QLatin1Char('#') + QString::number(j));
-                                m_subtitles.append(title.isEmpty() ? QLatin1Char('#') + QString::number(id) : title);
+                                for (int j = tracks.count(); j < id; j++)
+                                    tracks.append(QLatin1Char('#') + QString::number(j));
+                                tracks.append(title.isEmpty() ? QLatin1Char('#') + QString::number(id) : title);
                             }
                             else
                             {
-                                m_subtitles[id] = title.isEmpty() ? QLatin1Char('#') + QString::number(id) : title;
+                                tracks[id] = title.isEmpty() ? QLatin1Char('#') + QString::number(id) : title;
                             }
                         }
-
-                        else if (track["type"] == "audio") // Audio tracks
+                        catch (const std::exception&)
                         {
-                            int64_t id = track["id"];
-                            QString title;
-                            try
-                            {
-                                title = QString::fromUtf8(static_cast<const char*>(track["title"]));
-                            }
-                            catch (std::exception&)
-                            {
-                                title = tr("Untitled ") + QString::number(id);
-                            }
-                            
-                            if (m_audioTracks.count() <= id)
-                            {
-                                for (int j = m_audioTracks.count(); j < id; j++)
-                                    m_audioTracks.append(QLatin1Char('#') + QString::number(j));
-                                m_audioTracks.append(title.isEmpty() ? QLatin1Char('#') + QString::number(id) : title);
-                            }
-                            else
-                            {
-                                m_audioTracks[id] = title.isEmpty() ? QLatin1Char('#') + QString::number(id) : title;
-                            }
+                            continue;
                         }
                     }
-                    catch(const std::exception&)
-                    {
-                        continue;
-                    }
-                }
+                };
+
+                readTracks(propValue, "sub", m_subtitles);
+                readTracks(propValue, "audio", m_audioTracks);
                 emit subtitlesChanged();
                 emit audioTracksChanged();
             }
@@ -636,12 +604,14 @@ void MpvObject::onMpvEvent()
 // setProperty() exposed to QML
 void MpvObject::setProperty(const QString &name, const QVariant &value)
 {
+    const QByteArray nameLatin1 = name.toLatin1();
+
     switch ((int) value.type())
     {
         case (int) QMetaType::Bool:
         {
             bool v = value.toBool();
-            m_mpv.set_property_async (name.toLatin1().constData(), v);
+            m_mpv.set_property_async (nameLatin1.constData(), v);
             break;
         }
         case (int) QMetaType::Int:
@@ -649,26 +619,26 @@ void MpvObject::setProperty(const QString &name, const QVariant &value)
         case (int) QMetaType::LongLong:
         {
             int64_t v = value.toLongLong();
-            m_mpv.set_property_async(name.toLatin1().constData(), v);
+            m_mpv.set_property_async(nameLatin1.constData(), v);
             break;
         }
         case (int) QMetaType::Float:
         case (int) QMetaType::Double:
         {
             double v = value.toDouble();
-            m_mpv.set_property_async(name.toLatin1().constData(), v);
+            m_mpv.set_property_async(nameLatin1.constData(), v);
             break;
         }
         case (int) QMetaType::QByteArray:
         {
             QByteArray v = value.toByteArray();
-            m_mpv.set_property_async(name.toLatin1().constData(), v.constData());
+            m_mpv.set_property_async(nameLatin1.constData(), v.constData());
             break;
         }
         case (int) QMetaType::QString:
         {
             QByteArray v = value.toString().toUtf8();
-            m_mpv.set_property_async(name.toLatin1().constData(), v.constData());
+            m_mpv.set_property_async(nameLatin1.constData(), v.constData());
             break;
         }
     }

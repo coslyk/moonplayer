@@ -28,12 +28,11 @@
 QObjectList Plugin::loadPlugins()
 {
     QObjectList result;
-    QDir pluginsDir = QDir(userResourcesPath() + QStringLiteral("/plugins"));
-    QStringList list = pluginsDir.entryList(QDir::Files, QDir::Name);
+    QDir pluginsDir(userResourcesPath() + QStringLiteral("/plugins"));
+    const QStringList list = pluginsDir.entryList(QDir::Files, QDir::Name);
 
-    while (!list.isEmpty())
+    for (const QString &filename : list)
     {
-        QString filename = list.takeFirst();
         if (filename.endsWith(QStringLiteral(".js")))
         {
             result << new Plugin(pluginsDir.filePath(filename));
@@ -50,51 +49,64 @@ Plugin::Plugin(const QString& filepath, QObject* parent) :
     m_page(1)
 {
     // install api
+    QJSValue globalObject = m_engine.globalObject();
     JSAPIObject *apiObject = new JSAPIObject(m_id, this);
     connect(apiObject, &JSAPIObject::showResultRequested, this, &Plugin::updateResult);
     connect(apiObject, &JSAPIObject::jsError, this, &Plugin::printJSError);
     QJSValue api = m_engine.newQObject(apiObject);
-    m_engine.globalObject().setProperty(QStringLiteral("moonplayer"), api);
+    globalObject.setProperty(QStringLiteral("moonplayer"), api);
     m_engine.installExtensions(QJSEngine::ConsoleExtension);
-    
+
     // open file
     QFile file(filepath);
     if (!file.open(QFile::ReadOnly | QFile::Text))
     {
         throw std::runtime_error("Cannot init plugin!");
     }
-    
+
     // evaluate
     m_script = file.readAll();
     file.close();
-    QString content = QString::fromUtf8(m_script);
-    QJSValue result = m_engine.evaluate(content, filepath);
+    QJSValue result = m_engine.evaluate(QString::fromUtf8(m_script), filepath);
     if (result.isError())
     {
         printJSError(result);
         throw std::runtime_error("Cannot init plugin!");
     }
-    
+
     // get name
-    m_name = m_engine.globalObject().property(QStringLiteral("website_name_") + QLocale::system().name()).toString();
+    const QString localeName = QLocale::system().name();
+    m_name = globalObject.property(QStringLiteral("website_name_") + localeName).toString();
     if (m_name == QStringLiteral("undefined"))
     {
-        m_name = m_engine.globalObject().property(QStringLiteral("website_name")).toString();
+        m_name = globalObject.property(QStringLiteral("website_name")).toString();
     }
 
     // get description
-    m_description = m_engine.globalObject().property(QStringLiteral("website_description_") + QLocale::system().name()).toString();
+    m_description = globalObject.property(QStringLiteral("website_description_") + localeName).toString();
     if (m_description == QStringLiteral("undefined"))
     {
-        m_description = m_engine.globalObject().property(QStringLiteral("website_description")).toString();
+        m_description = globalObject.property(QStringLiteral("website_description")).toString();
         if (m_description == QStringLiteral("undefined"))
         {
             m_description.clear();
         }
     }
-    
+
     // get search() function
-    m_searchFunc = m_engine.globalObject().property(QStringLiteral("search"));
+    m_searchFunc = globalObject.property(QStringLiteral("search"));
+}
+
+// Call search()
+void Plugin::runSearch()
+{
+    QJSValueList args;
+    args << m_keyword << m_page;
+    QJSValue retVal = m_searchFunc.call(args);
+    if (retVal.isError())
+    {
+        printJSError(retVal);
+    }
 }
 
 // Set keyword
@@ -106,20 +118,12 @@ void Plugin::setKeyword(const QString& keyword)
         return;
     m_keyword = keyword;
     emit keywordChanged();
-    
+
     if (!m_keyword.isEmpty())
     {
         m_page = 1;
         emit pageChanged();
-        
-        // Call search()
-        QJSValueList args;
-        args << m_keyword << m_page;
-        QJSValue retVal = m_searchFunc.call(args);
-        if (retVal.isError())
-        {
-            printJSError(retVal);
-        }
+        runSearch();
     }
 }
 
@@ -134,14 +138,7 @@ void Plugin::setPage(int page)
     emit pageChanged();
     if (!m_keyword.isEmpty())
     {
-        // Call search()
-        QJSValueList args;
-        args << m_keyword << m_page;
-        QJSValue retVal = m_searchFunc.call(args);
-        if (retVal.isError())
-        {
-            printJSError(retVal);
-        }
+        runSearch();
     }
 }
 

@@ -54,40 +54,35 @@ Control {
         return hours+':'+minutes+':'+seconds;
     }
 
+    // Icon button shared by all buttons on the bar
+    component BarButton: ImageButton {
+        property string iconName: ""
+
+        image: "../images/" + iconName + (SkinColor.darkMode ? "_lightgrey.png" : "_grey.png")
+        hoverImage: "../images/" + iconName + (SkinColor.darkMode ? "_lightgrey_on.png" : "_grey_on.png")
+        Layout.preferredWidth: 16
+        Layout.preferredHeight: 16
+    }
+
     RowLayout {
         spacing: 10
         anchors.fill: parent
         anchors.leftMargin: 10
         anchors.rightMargin: 10
 
-        ImageButton {
-            id: playPauseButton
-            image: isPlaying ?
-                (SkinColor.darkMode ? "../images/pause_lightgrey.png" : "../images/pause_grey.png") :
-                (SkinColor.darkMode ? "../images/play_lightgrey.png" : "../images/play_grey.png")
-            hoverImage: isPlaying ?
-                (SkinColor.darkMode ? "../images/pause_lightgrey_on.png" : "../images/pause_grey_on.png") :
-                (SkinColor.darkMode ? "../images/play_lightgrey_on.png" : "../images/play_grey_on.png")
-            Layout.preferredWidth: 16
-            Layout.preferredHeight: 16
+        BarButton {
+            iconName: isPlaying ? "pause" : "play"
             onClicked: playPauseButtonClicked()
         }
 
-        ImageButton {
-            id: stopButton
-            image: SkinColor.darkMode ? "../images/stop_lightgrey.png" : "../images/stop_grey.png"
-            hoverImage: SkinColor.darkMode ? "../images/stop_lightgrey_on.png" : "../images/stop_grey_on.png"
-            Layout.preferredWidth: 16
-            Layout.preferredHeight: 16
+        BarButton {
+            iconName: "stop"
             onClicked: stopButtonClicked()
         }
 
-        ImageButton {
+        BarButton {
             id: volumeButton
-            image: SkinColor.darkMode ? "../images/volume_lightgrey.png" : "../images/volume_grey.png"
-            hoverImage: SkinColor.darkMode ? "../images/volume_lightgrey_on.png" : "../images/volume_grey_on.png"
-            Layout.preferredWidth: 16
-            Layout.preferredHeight: 16
+            iconName: "volume"
             onClicked: volumeButtonClicked()
         }
            
@@ -114,30 +109,18 @@ Control {
             text: toHHMMSS(duration)
         }
 
-        ImageButton {
-            id: explorerButton
-            image: SkinColor.darkMode ? "../images/net_lightgrey.png" : "../images/net_grey.png"
-            hoverImage: SkinColor.darkMode ? "../images/net_lightgrey_on.png" : "../images/net_grey_on.png"
-            Layout.preferredWidth: 16
-            Layout.preferredHeight: 16
+        BarButton {
+            iconName: "net"
             onClicked: explorerButtonClicked()
         }
 
-        ImageButton {
-            id: settingsButton
-            image: SkinColor.darkMode ? "../images/settings_lightgrey.png" : "../images/settings_grey.png"
-            hoverImage: SkinColor.darkMode ? "../images/settings_lightgrey_on.png" : "../images/settings_grey_on.png"
-            Layout.preferredWidth: 16
-            Layout.preferredHeight: 16
+        BarButton {
+            iconName: "settings"
             onClicked: settingsButtonClicked()
         }
 
-        ImageButton {
-            id: sidebarButton
-            image: SkinColor.darkMode ? "../images/playlist_lightgrey.png" : "../images/playlist_grey.png"
-            hoverImage: SkinColor.darkMode ? "../images/playlist_lightgrey_on.png" : "../images/playlist_grey_on.png"
-            Layout.preferredWidth: 16
-            Layout.preferredHeight: 16
+        BarButton {
+            iconName: "playlist"
             onClicked: sidebarButtonClicked()
         }
     }

@@ -52,7 +52,7 @@ public:
     inline static MpvObject* instance() { return s_instance; }
     
     MpvObject(QQuickItem * parent = nullptr);
-    virtual Renderer *createRenderer() const;
+    Renderer *createRenderer() const override;
     
     // Access properties
     inline QSize videoSize() { return QSize(m_videoWidth, m_videoHeight) / window()->effectiveDevicePixelRatio(); }
@@ -92,7 +92,6 @@ signals:
     void videoSizeChanged(void);
     
 private:
-    static void on_update(void *ctx);
     Q_INVOKABLE void onMpvEvent(void);
     void handleMpvError(int code);
     

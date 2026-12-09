@@ -27,11 +27,11 @@ public:
     {
         m_proxy = proxy;
     }
-    virtual QList<QNetworkProxy> queryProxy(const QNetworkProxyQuery &query)
+    QList<QNetworkProxy> queryProxy(const QNetworkProxyQuery &query) override
     {
         // Ignore localhost
         QList<QNetworkProxy> proxies;
-        QString host = query.peerHostName();
+        const QString host = query.peerHostName();
         if (host == QStringLiteral("localhost") ||
             host == QStringLiteral("ip6-localhost") ||
             host == QStringLiteral("ip6-loopback") ||
@@ -67,38 +67,34 @@ NetworkAccessManager * NetworkAccessManager::instance()
 }
 
 
-QNetworkReply *NetworkAccessManager::get(const QNetworkRequest &req)
+// Set user agent and referer, and disable automatic redirects
+QNetworkRequest NetworkAccessManager::prepareRequest(const QNetworkRequest &req)
 {
-    // set user agent
     QNetworkRequest request = req;
     request.setHeader(QNetworkRequest::UserAgentHeader, userAgentOf(request.url()));
-    if (!refererOf(request.url()).isEmpty())
+    const QByteArray referer = refererOf(request.url());
+    if (!referer.isEmpty())
     {
-        request.setRawHeader(QByteArrayLiteral("Referer"), refererOf(request.url()));
+        request.setRawHeader(QByteArrayLiteral("Referer"), referer);
     }
-
     request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::ManualRedirectPolicy);
-    return QNetworkAccessManager::get(request);
+    return request;
+}
+
+QNetworkReply *NetworkAccessManager::get(const QNetworkRequest &req)
+{
+    return QNetworkAccessManager::get(prepareRequest(req));
 }
 
 QNetworkReply *NetworkAccessManager::post(const QNetworkRequest &req, const QByteArray &data)
 {
-    // set user agent
-    QNetworkRequest request = req;
-    request.setHeader(QNetworkRequest::UserAgentHeader, userAgentOf(request.url()));
-    if (!refererOf(request.url()).isEmpty())
-    {
-        request.setRawHeader(QByteArrayLiteral("Referer"), refererOf(request.url()));
-    }
-
-    request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::ManualRedirectPolicy);
-    return QNetworkAccessManager::post(request, data);
+    return QNetworkAccessManager::post(prepareRequest(req), data);
 }
 
 void NetworkAccessManager::setupProxy(NetworkAccessManager::ProxyType proxyType, const QString& proxy, bool proxyOnlyForParsing)
 {
-    QString ip = proxy.section(QLatin1Char(':'), 0, 0);
-    int port = proxy.section(QLatin1Char(':'), -1).toInt();
+    const QString ip = proxy.section(QLatin1Char(':'), 0, 0);
+    const int port = proxy.section(QLatin1Char(':'), -1).toInt();
     
     // Setup proxy
     if (proxyType == NO_PROXY || ip.isEmpty() || proxyOnlyForParsing)

@@ -25,11 +25,11 @@ class ParserYtdlp : public ParserBase
     Q_OBJECT
 public:
     inline static ParserYtdlp* instance() { return &s_instance; }
-    explicit ParserYtdlp(QObject *parent = 0);
+    explicit ParserYtdlp(QObject *parent = nullptr);
     ~ParserYtdlp();
 
 protected:
-    void runParser(const QUrl &url);
+    void runParser(const QUrl &url) override;
 
 private slots:
     void parseOutput(void);

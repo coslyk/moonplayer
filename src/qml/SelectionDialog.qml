@@ -26,33 +26,36 @@ Dialog {
     property alias currentIndex: listView.currentIndex
     property alias checked: checkbox.checked
     property alias checkboxText: checkbox.text
-    
+
     width: 400
     height: 400
     title: qsTr("Selection")
     standardButtons: Dialog.Ok | Dialog.Cancel
 
+    function itemColor(index, hovered) {
+        if (index === listView.currentIndex)
+            return SkinColor.listItemSelected;
+        return hovered ? SkinColor.listItemHovered : "transparent";
+    }
+
     ColumnLayout {
         anchors.fill: parent
-        anchors.margins: 0
         spacing: 0
         ScrollView {
             Layout.fillWidth: true
             Layout.fillHeight: true
-            Layout.margins: 0
             clip: true
-    
+
             ListView {
                 id: listView
-                property int mouseOverIndex: -1
                 anchors.fill: parent
                 model: items
-            
+
                 delegate: Rectangle {
                     property bool hovered: false
                     height: 25
                     width: parent.width
-                    color: index == listView.currentIndex ? SkinColor.listItemSelected : hovered ? SkinColor.listItemHovered : "transparent"
+                    color: itemColor(index, hovered)
                 
                     Label {
                         text: modelData
@@ -74,9 +77,8 @@ Dialog {
         }
         CheckBox {
             id: checkbox
-            visible: text !== "" && text !== null
+            visible: text !== ""
             Layout.fillWidth: true
-            Layout.margins: 0
         }
     }
 }

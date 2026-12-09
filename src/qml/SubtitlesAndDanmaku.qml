@@ -73,26 +73,26 @@ ColumnLayout {
     }
 
     RowLayout {
-    CheckBox {
-        id: topCheckBox
-        text: qsTr("Top")
-        checked: true
-        onClicked: reloadDanmaku()
-    }
+        CheckBox {
+            id: topCheckBox
+            text: qsTr("Top")
+            checked: true
+            onClicked: reloadDanmaku()
+        }
 
-    CheckBox {
-        id: bottomCheckBox
-        text: qsTr("Bottom")
-        checked: true
-        onClicked: reloadDanmaku()
-    }
+        CheckBox {
+            id: bottomCheckBox
+            text: qsTr("Bottom")
+            checked: true
+            onClicked: reloadDanmaku()
+        }
 
-    CheckBox {
-        id: scrollingCheckBox
-        text: qsTr("Scrolling")
-        checked: true
-        onClicked: reloadDanmaku()
-    }
+        CheckBox {
+            id: scrollingCheckBox
+            text: qsTr("Scrolling")
+            checked: true
+            onClicked: reloadDanmaku()
+        }
     }
 
     Label {
@@ -100,7 +100,7 @@ ColumnLayout {
     }
 
     ComboBox {
-        id: reserveSpinBox
+        id: reserveComboBox
         model: ["0 %", "10 %", "20 %", "30 %"]
         onActivated: reloadDanmaku()
     }
@@ -117,27 +117,12 @@ ColumnLayout {
             id: blockWordInput
             selectByMouse: true
             Layout.fillWidth: true
-            onAccepted: {
-                if (blockWordInput.text.length !== 0) {
-                    blockWords.push(blockWordInput.text);
-                    blockWordInput.text = "";
-                    blockWordsComboBox.model = blockWords;
-                    reloadDanmaku();
-                }
-            }
+            onAccepted: addBlockWord()
         }
 
         Button {
-            id: addBlockWordButton
             text: qsTr("Add")
-            onClicked: {
-                if (blockWordInput.text.length !== 0) {
-                    blockWords.push(blockWordInput.text);
-                    blockWordInput.text = "";
-                    blockWordsComboBox.model = blockWords;
-                    reloadDanmaku();
-                }
-            }
+            onClicked: addBlockWord()
         }
 
         ComboBox {
@@ -147,7 +132,6 @@ ColumnLayout {
         }
 
         Button {
-            id: removeBlockWordButton
             text: qsTr("Remove")
             onClicked: {
                 if (blockWords.length !== 0) {
@@ -159,12 +143,22 @@ ColumnLayout {
         }
     }
 
+    function addBlockWord() {
+        if (blockWordInput.text.length === 0)
+            return;
+
+        blockWords.push(blockWordInput.text);
+        blockWordInput.text = "";
+        blockWordsComboBox.model = blockWords;
+        reloadDanmaku();
+    }
+
     function reloadDanmaku() {
         mpvObject.reloadDanmaku(
             topCheckBox.checked,
             bottomCheckBox.checked,
             scrollingCheckBox.checked,
-            reserveSpinBox.currentIndex / 10.0,
+            reserveComboBox.currentIndex / 10.0,
             blockWords
         );
     }

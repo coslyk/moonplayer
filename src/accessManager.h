@@ -50,9 +50,14 @@ public:
     inline QByteArray refererOf(const QUrl& url) { return m_refererTable[url.host()]; }
     
     inline void addUserAgent(const QUrl& url, const QByteArray& ua) { m_ua_table[url.host()] = ua; }
-    inline QByteArray userAgentOf(const QUrl& url) { return m_ua_table[url.host()].isEmpty() ? s_defaultUA : m_ua_table[url.host()]; }
-    
+    inline QByteArray userAgentOf(const QUrl& url)
+    {
+        const QByteArray ua = m_ua_table[url.host()];
+        return ua.isEmpty() ? s_defaultUA : ua;
+    }
+
 private:
+    QNetworkRequest prepareRequest(const QNetworkRequest& request);
     ProxyFactory *m_proxyFactory;
     QStringList m_unseekableHosts;
     QHash<QString,QByteArray> m_refererTable;
@@ -62,4 +67,4 @@ private:
 };
 
 
-#endif // NETWORKMANAGER_H
+#endif // ACCESSMANAGER_H

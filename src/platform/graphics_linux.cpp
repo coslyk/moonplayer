@@ -15,7 +15,6 @@
  */
 
 #include "graphics.h"
-#include <mpv/client.h>
 #include <QSettings>
 #include <QGuiApplication>
 #include <qpa/qplatformnativeinterface.h>
@@ -27,7 +26,6 @@
 // but quite effective and without having to duplicate too much GLX/EGL code.
 static std::string probeHwdecInterop()
 {
-    std::string result;
     Mpv::Handle mpv;
 
     mpv.set_option("gpu-hwdec-interop", "auto");
@@ -45,7 +43,7 @@ static std::string probeHwdecInterop()
         return std::string();
     }
 
-    result = mpv.get_property_string("hwdec-interop");
+    std::string result = mpv.get_property_string("hwdec-interop");
     if (!result.empty())
     {
         qInfo("Detected OpenGL backend: %s\n", result.c_str());
@@ -56,17 +54,12 @@ static std::string probeHwdecInterop()
 
 void Graphics::detectOpenGLEarly()
 {
-    MpvObject::Hwdec hwdec = (MpvObject::Hwdec) QSettings().value(QStringLiteral("video/hwdec")).toInt();
-    if (hwdec == MpvObject::VAAPI)
+    MpvObject::Hwdec hwdec = static_cast<MpvObject::Hwdec>(
+        QSettings().value(QStringLiteral("video/hwdec")).toInt());
+    if (hwdec == MpvObject::VAAPI
+        || (hwdec == MpvObject::AUTO && probeHwdecInterop() == "vaapi-egl"))
     {
         qputenv("QT_XCB_GL_INTEGRATION", QByteArrayLiteral("xcb_egl"));
-    }
-    else if (hwdec == MpvObject::AUTO)
-    {
-        if (probeHwdecInterop() == "vaapi-egl")
-        {
-            qputenv("QT_XCB_GL_INTEGRATION", QByteArrayLiteral("xcb_egl"));
-        }
     }
 }
 
@@ -76,12 +69,19 @@ void Graphics::detectOpenGLLate()
 }
 
 
+// Native display handle of the current platform
+static void* nativeDisplay()
+{
+    Q_ASSERT(QGuiApplication::platformNativeInterface() != nullptr);
+    return QGuiApplication::platformNativeInterface()->nativeResourceForWindow(QByteArrayLiteral("display"), nullptr);
+}
+
+
 void* Graphics::x11Display()
 {
     if (QGuiApplication::platformName() == QLatin1String("xcb"))  // is x11
     {
-        Q_ASSERT(QGuiApplication::platformNativeInterface() != nullptr);
-        return QGuiApplication::platformNativeInterface()->nativeResourceForWindow(QByteArrayLiteral("display"), nullptr);
+        return nativeDisplay();
     }
     return nullptr;
 }
@@ -91,8 +91,7 @@ void* Graphics::waylandDisplay()
 {
     if (QGuiApplication::platformName() != QLatin1String("xcb")) // is not x11
     {
-        Q_ASSERT(QGuiApplication::platformNativeInterface() != nullptr);
-        return QGuiApplication::platformNativeInterface()->nativeResourceForWindow(QByteArrayLiteral("display"), nullptr);
+        return nativeDisplay();
     }
     return nullptr;
 }

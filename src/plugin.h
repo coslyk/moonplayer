@@ -59,6 +59,8 @@ private slots:
     void printJSError(const QJSValue &errValue);
     
 private:
+    void runSearch(void);
+
     QJSEngine m_engine;
     QByteArray m_script;
     QJSValue m_searchFunc;

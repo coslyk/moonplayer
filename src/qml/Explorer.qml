@@ -31,6 +31,13 @@ Item {
     
     property QtObject currentPlugin: plugins[pluginComboBox.currentIndex]
 
+    function search(keyword) {
+        keywordInput.text = keyword;
+        currentPlugin.keyword = keyword;
+        pageSpinBox.value = 1;
+        resultArea.currentIndex = 1;
+    }
+
     GridLayout {
         columns: 3
         visible: plugins.length !== 0
@@ -54,21 +61,13 @@ Item {
             id: keywordInput
             selectByMouse: true
             Layout.fillWidth: true
-            onAccepted: {
-                currentPlugin.keyword = keywordInput.text;
-                pageSpinBox.value = 1;
-                resultArea.currentIndex = 1;
-            }
+            onAccepted: search(keywordInput.text)
         }
 
         Button {
             id: searchButton
             text: qsTr("Search")
-            onClicked: {
-                currentPlugin.keyword = keywordInput.text;
-                pageSpinBox.value = 1;
-                resultArea.currentIndex = 1;
-            }
+            onClicked: search(keywordInput.text)
         }
 
         StackLayout {
@@ -84,13 +83,10 @@ Item {
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
                 onLinkActivated: (link) => {
-                    if (link.startsWith('http://') || link.startsWith('https://')) {
+                    if (link.startsWith("http://") || link.startsWith("https://")) {
                         Qt.openUrlExternally(link);
                     } else {
-                        keywordInput.text = link;
-                        currentPlugin.keyword = link;
-                        pageSpinBox.value = 1;
-                        resultArea.currentIndex = 1;
+                        search(link);
                     }
                 }
             }

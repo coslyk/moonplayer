@@ -26,9 +26,7 @@ Downloader::Downloader(QObject *parent) : QObject(parent)
 {
 }
 
-Downloader::~Downloader()
-{
-}
+Downloader::~Downloader() = default;
 
 Downloader * Downloader::instance()
 {

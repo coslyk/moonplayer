@@ -27,19 +27,8 @@ DownloaderAbstractItem::DownloaderAbstractItem(const QString& filepath, const QU
 {
 }
 
-DownloaderAbstractItem::~DownloaderAbstractItem()
-{
-}
+DownloaderAbstractItem::~DownloaderAbstractItem() = default;
 
-
-void DownloaderAbstractItem::setName(const QString& name)
-{
-    if (m_name != name)
-    {
-        m_name = name;
-        emit nameChanged();
-    }
-}
 
 void DownloaderAbstractItem::setFilePath(const QString& filePath)
 {

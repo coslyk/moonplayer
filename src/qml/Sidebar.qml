@@ -27,35 +27,17 @@ Control {
 
     property MpvObject mpv: null
 
-    function openPlaylist() {
-        layout.currentIndex = 0;
+    function openPage(index) {
+        layout.currentIndex = index;
         visible = true;
     }
 
-    function openSettings() {
-        layout.currentIndex = 1;
-        visible = true;
-    }
-
-    function openExplorer() {
-        layout.currentIndex = 2;
-        visible = true;
-    }
-
-    function openVideoOptions() {
-        layout.currentIndex = 3;
-        visible = true;
-    }
-
-    function openSubtitles() {
-        layout.currentIndex = 4;
-        visible = true;
-    }
-
-    function openDownloader() {
-        layout.currentIndex = 5;
-        visible = true;
-    }
+    function openPlaylist() { openPage(0); }
+    function openSettings() { openPage(1); }
+    function openExplorer() { openPage(2); }
+    function openVideoOptions() { openPage(3); }
+    function openSubtitles() { openPage(4); }
+    function openDownloader() { openPage(5); }
 
     // Width
     property var widths: [
@@ -82,36 +64,27 @@ Control {
         
         // Playlist
         Playlist {
-            id: playlist
             onOpenFileRequested: sideBar.openFileRequested()
             onOpenUrlRequested: sideBar.openUrlRequested()
         }
 
         // Settings
-        Settings {
-            id: settings
-        }
-    
+        Settings {}
+
         // Explorer
-        Explorer {
-            id: explorer
-        }
+        Explorer {}
 
         // Video Options
         VideoOptions {
-            id: videoOptions
             mpvObject: mpv
         }
 
         // Subtitles and danmaku
         SubtitlesAndDanmaku {
-            id: subAndDanmaku
             mpvObject: mpv
         }
 
         // Downloader
-        Downloader {
-            id: downloader
-        }
+        Downloader {}
     }
 }

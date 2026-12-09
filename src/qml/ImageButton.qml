@@ -32,12 +32,8 @@ Button {
     }
     focusPolicy: Qt.NoFocus
 
-    // topInset and bottomInset is available after Qt5.12
     Component.onCompleted: {
-        if (button.topInset !== undefined)
-        {
-            button.topInset = 0;
-            button.bottomInset = 0;
-        }
+        topInset = 0;
+        bottomInset = 0;
     }
 }

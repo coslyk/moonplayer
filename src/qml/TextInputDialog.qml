@@ -16,7 +16,6 @@
  
 import QtQuick 2.7
 import QtQuick.Controls 2.3
-import QtQuick.Layouts 1.3
 import com.github.coslyk.moonplayer 1.0
 
 Dialog {
@@ -44,8 +43,6 @@ Dialog {
         id: textInput
         anchors.fill: parent
         selectByMouse: true
-        Layout.fillWidth: true
-        height: 30
         onAccepted: dialog.accept()
     }
 }

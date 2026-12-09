@@ -22,8 +22,6 @@ import QtQuick.Layouts
 import com.github.coslyk.moonplayer
 
 Item {
-    
-    id: window
 
     // Player settings
     QSettings.Settings {
@@ -83,6 +81,13 @@ Item {
         SkinColor.darkModeSet = playerSettings.dark_mode;
     }
 
+    // Headers of setting sections
+    component SectionLabel: Label {
+        font.bold: true
+        font.pointSize: 16
+        Layout.columnSpan: 2
+    }
+
     ScrollView {
         anchors.fill: parent
         clip: true
@@ -92,12 +97,7 @@ Item {
             columnSpacing: 10
             
             // Interface
-            Label {
-                text: qsTr("Interface")
-                font.bold: true
-                font.pointSize: 16
-                Layout.columnSpan: 2
-            }
+            SectionLabel { text: qsTr("Interface") }
 
             Label { text: qsTr("Theme") + " (*):" }
             ComboBox {
@@ -118,13 +118,7 @@ Item {
             Label { text: qsTr("(*): Restart needed"); Layout.columnSpan: 2 }
             
             // Play
-            Label {
-                text: qsTr("Play")
-                font.bold: true
-                font.pointSize: 16
-                Layout.columnSpan: 2
-                Layout.topMargin: 20
-            }
+            SectionLabel { text: qsTr("Play"); Layout.topMargin: 20 }
 
             Label { text: qsTr("Open URL:") }
             ComboBox {
@@ -146,13 +140,7 @@ Item {
             }
 
             // Video and audio
-            Label {
-                text: qsTr("Video")
-                font.bold: true
-                font.pointSize: 16
-                Layout.columnSpan: 2
-                Layout.topMargin: 20
-            }
+            SectionLabel { text: qsTr("Video"); Layout.topMargin: 20 }
 
             Label { text: qsTr("Decode") + " (*):" }
             ComboBox {
@@ -163,13 +151,7 @@ Item {
             Label { text: qsTr("(*): Restart needed"); Layout.columnSpan: 2 }
 
             // Danmaku
-            Label {
-                text: qsTr("Danmaku")
-                font.bold: true
-                font.pointSize: 16
-                Layout.columnSpan: 2
-                Layout.topMargin: 20
-            }
+            SectionLabel { text: qsTr("Danmaku"); Layout.topMargin: 20 }
             
             Label { text: qsTr("Font:"); Layout.columnSpan: 2 }
             Button {
@@ -195,13 +177,7 @@ Item {
             Label { text: "(*): " + qsTr("Set to 0 to let MoonPlayer choose automatically."); Layout.columnSpan: 2 }
 
             // Cache
-            Label {
-                text: qsTr("Cache")
-                font.bold: true
-                font.pointSize: 16
-                Layout.columnSpan: 2
-                Layout.topMargin: 20
-            }
+            SectionLabel { text: qsTr("Cache"); Layout.topMargin: 20 }
 
             CheckBox {
                 id: limitCacheCheckBox
@@ -230,13 +206,7 @@ Item {
             }
 
             // Proxy
-            Label {
-                text: qsTr("Proxy")
-                font.bold: true
-                font.pointSize: 16
-                Layout.columnSpan: 2
-                Layout.topMargin: 20
-            }            
+            SectionLabel { text: qsTr("Proxy"); Layout.topMargin: 20 }
 
             Label { text: qsTr("Proxy mode:"); Layout.columnSpan: 2 }
             ComboBox {
@@ -267,13 +237,7 @@ Item {
             }
 
             // Downloader
-            Label {
-                text: qsTr("Downloader")
-                font.bold: true
-                font.pointSize: 16
-                Layout.columnSpan: 2
-                Layout.topMargin: 20
-            }
+            SectionLabel { text: qsTr("Downloader"); Layout.topMargin: 20 }
             
             Label { text: qsTr("Maximum number of threads:"); Layout.columnSpan: 2 }
             SpinBox { id: maxThreadsSpinBox; from: 0; to: 100; value: 5; Layout.columnSpan: 2 }
@@ -295,13 +259,7 @@ Item {
             }
 
             // Website settings
-            Label {
-                text: qsTr("Website settings")
-                font.bold: true
-                font.pointSize: 16
-                Layout.columnSpan: 2
-                Layout.topMargin: 20
-            }
+            SectionLabel { text: qsTr("Website settings"); Layout.topMargin: 20 }
             Label { text: qsTr("Quality choice:"); Layout.columnSpan: 2 }
             ComboBox {
                 id: qualityComboBox
@@ -313,10 +271,8 @@ Item {
                 text: qsTr("Remove")
                 Layout.columnSpan: 2
                 onClicked: {
-                    var index = qualityComboBox.currentIndex;
-                    if (index != -1) {
-                        WebsiteSettings.remove(WebsiteSettings.websites[index]);
-                    }
+                    if (qualityComboBox.currentIndex !== -1)
+                        WebsiteSettings.remove(WebsiteSettings.websites[qualityComboBox.currentIndex]);
                 }
             }
         }

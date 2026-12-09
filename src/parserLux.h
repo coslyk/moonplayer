@@ -23,7 +23,6 @@ private:
     void parseEpisode(QJsonObject episode);
 
     QProcess m_process;
-    QUrl m_url;
     bool m_parsePlaylist;
     static ParserLux s_instance;
 };

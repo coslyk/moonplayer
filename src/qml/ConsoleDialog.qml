@@ -51,7 +51,6 @@ Dialog {
         clip: true
     
         ListView {
-            id: listView
             anchors.fill: parent
             model: Dialogs.consoleOutputs
             

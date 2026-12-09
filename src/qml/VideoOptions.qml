@@ -26,6 +26,16 @@ ScrollView {
     property bool isMaterialUI: Utils.environmentVariable("QT_QUICK_CONTROLS_STYLE") == "Material"
     clip: true
 
+    // Common configuration of equalizer sliders
+    component EqualizerSlider: Slider {
+        from: -10
+        to: 10
+        value: 0
+        stepSize: 1
+        snapMode: Slider.SnapAlways
+        Layout.fillWidth: true
+    }
+
     ColumnLayout {
         // Disable video
         Label {
@@ -55,71 +65,41 @@ ScrollView {
 
             // Brightness
             Label { text: qsTr("Brightness") }
-            Slider {
+            EqualizerSlider {
                 id: brightnessSlider
-                from: -10
-                to: 10
-                value: 0
-                stepSize: 1
-                snapMode: Slider.SnapAlways
                 onValueChanged: mpvObject.setProperty("brightness", Math.floor(value))
-                Layout.fillWidth: true
             }
             Label { text: brightnessSlider.value }
 
             // Contrast
             Label { text: qsTr("Contrast") }
-            Slider {
+            EqualizerSlider {
                 id: contrastSlider
-                from: -10
-                to: 10
-                value: 0
-                stepSize: 1
-                snapMode: Slider.SnapAlways
                 onValueChanged: mpvObject.setProperty("contrast", Math.floor(value))
-                Layout.fillWidth: true
             }
             Label { text: contrastSlider.value }
 
             // Saturation
             Label { text: qsTr("Saturation") }
-            Slider {
+            EqualizerSlider {
                 id: saturationSlider
-                from: -10
-                to: 10
-                value: 0
-                stepSize: 1
-                snapMode: Slider.SnapAlways
                 onValueChanged: mpvObject.setProperty("saturation", Math.floor(value))
-                Layout.fillWidth: true
             }
             Label { text: saturationSlider.value }
 
             // Gamma
             Label { text: qsTr("Gamma") }
-            Slider {
+            EqualizerSlider {
                 id: gammaSlider
-                from: -10
-                to: 10
-                value: 0
-                stepSize: 1
-                snapMode: Slider.SnapAlways
                 onValueChanged: mpvObject.setProperty("gamma", Math.floor(value))
-                Layout.fillWidth: true
             }
             Label { text: gammaSlider.value }
 
             // Hue
             Label { text: qsTr("Hue") }
-            Slider {
+            EqualizerSlider {
                 id: hueSlider
-                from: -10
-                to: 10
-                value: 0
-                stepSize: 1
-                snapMode: Slider.SnapAlways
                 onValueChanged: mpvObject.setProperty("hue", Math.floor(value))
-                Layout.fillWidth: true
             }
             Label { text: hueSlider.value }
         }

@@ -36,14 +36,13 @@ WebsiteSettings::WebsiteSettings(QObject* parent) :
         return;
     }
     QJsonParseError jsonErr;
-    QJsonDocument json = QJsonDocument::fromJson(file.readAll(), &jsonErr);
+    const QJsonDocument json = QJsonDocument::fromJson(file.readAll(), &jsonErr);
     if (jsonErr.error != QJsonParseError::NoError) {
-        file.close();
         return;
     }
-    QJsonObject jsonObj = json.object();
+    const QJsonObject jsonObj = json.object();
     for (const auto& website : jsonObj.keys()) {
-        m_settings[website] = jsonObj[website].toString();
+        m_settings[website] = jsonObj.value(website).toString();
     }
 }
 
@@ -67,18 +66,18 @@ WebsiteSettings::~WebsiteSettings()
     }
     QJsonDocument doc(json);
     file.write(doc.toJson());
-    file.close();
 }
 
 
 void WebsiteSettings::set(const QString& website, const QString& profile)
 {
-    if (m_settings.value(website) != profile)
+    if (m_settings.value(website) == profile)
     {
-        m_settings[website] = profile;
-        m_changed = true;
-        emit websitesChanged();
+        return;
     }
+    m_settings[website] = profile;
+    m_changed = true;
+    emit websitesChanged();
 }
 
 QString WebsiteSettings::get(const QString& website) const
@@ -88,10 +87,11 @@ QString WebsiteSettings::get(const QString& website) const
 
 void WebsiteSettings::remove(const QString& website)
 {
-    if (m_settings.contains(website))
+    if (!m_settings.contains(website))
     {
-        m_settings.remove(website);
-        m_changed = true;
-        emit websitesChanged();
+        return;
     }
+    m_settings.remove(website);
+    m_changed = true;
+    emit websitesChanged();
 }

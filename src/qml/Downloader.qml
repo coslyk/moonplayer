@@ -22,6 +22,23 @@ import com.github.coslyk.moonplayer 1.0
 ColumnLayout {
     id: downloader
 
+    function stateToString(state, progress) {
+        switch (state) {
+        case DownloaderItem.DOWNLOADING:
+            return progress + "%";
+        case DownloaderItem.WAITING:
+            return qsTr("Waiting");
+        case DownloaderItem.PAUSED:
+            return qsTr("Paused");
+        case DownloaderItem.FINISHED:
+            return qsTr("Finished");
+        case DownloaderItem.ERROR:
+            return qsTr("Error");
+        default:
+            return qsTr("Canceled");
+        }
+    }
+
     Label {
         text: qsTr("Downloader")
         font.pointSize: 16
@@ -29,7 +46,6 @@ ColumnLayout {
     }
 
     ListView {
-        id: listView
         Layout.fillWidth: true
         Layout.fillHeight: true
         model: downloaderModel
@@ -57,14 +73,7 @@ ColumnLayout {
 
             Label {
                 id: stateText
-                text: (
-                          modelData.state === DownloaderItem.DOWNLOADING ? progress + "%" :
-                          modelData.state === DownloaderItem.WAITING ? qsTr("Waiting") :
-                          modelData.state === DownloaderItem.PAUSED ? qsTr("Paused") :
-                          modelData.state === DownloaderItem.FINISHED ? qsTr("Finished") :
-                          modelData.state === DownloaderItem.ERROR ? qsTr("Error") :
-                          qsTr("Canceled")
-                      )
+                text: stateToString(modelData.state, progress)
                 width: 80
                 anchors.right: parent.right
                 anchors.rightMargin: 5

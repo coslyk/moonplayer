@@ -15,9 +15,6 @@
  */
 
 #include "graphics.h"
-#include <QCoreApplication>
-#include <QOpenGLContext>
-#include <QSurfaceFormat>
 
 void Graphics::detectOpenGLEarly()
 {

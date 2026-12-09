@@ -50,7 +50,6 @@ public:
     inline int progress() { return m_progress; }
     
 protected:
-    void setName(const QString& name);
     void setFilePath(const QString& filePath);
     void setState(State state);
     void setProgress(int progress);

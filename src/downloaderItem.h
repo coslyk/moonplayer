@@ -30,9 +30,9 @@ class DownloaderItem : public DownloaderAbstractItem
 
 public:
     DownloaderItem(const QString &filepath, const QList<QUrl>& urls, const QUrl& danmakuUrl = QUrl(), bool isDash = false, QObject *parent = nullptr);
-    virtual void pause(void) override;
-    virtual void start(void) override;
-    virtual void stop(void) override;
+    void pause(void) override;
+    void start(void) override;
+    void stop(void) override;
     
 private:
     static QList<FileDownloader*> s_waiting;

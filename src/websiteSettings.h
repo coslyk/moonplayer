@@ -19,7 +19,6 @@
 
 #include <QMap>
 #include <QObject>
-#include <QUrl>
 #include <QtQml/qqml.h>
 
 // Store website settings
@@ -31,7 +30,7 @@ class WebsiteSettings : public QObject
     Q_PROPERTY(QStringList websites READ getWebsites NOTIFY websitesChanged)
 
 public:
-    inline static WebsiteSettings* instance(void) { return s_instance; };
+    inline static WebsiteSettings* instance(void) { return s_instance; }
     
     WebsiteSettings(QObject* parent = nullptr);
     ~WebsiteSettings();

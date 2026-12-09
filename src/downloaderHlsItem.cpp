@@ -40,11 +40,8 @@ DownloaderHlsItem::DownloaderHlsItem(const QString &filepath, const QUrl &url, c
     QString newPath = filepath.section(QLatin1Char('.'), 0, -2) + QStringLiteral(".ts");
     setFilePath(newPath);
 
-    // Delete file if it exists
-    if (QFile::exists(newPath))
-    {
-        QFile::remove(newPath);
-    }
+    // Delete any leftover file
+    QFile::remove(newPath);
     
     QStringList args;
 
@@ -52,13 +49,16 @@ DownloaderHlsItem::DownloaderHlsItem(const QString &filepath, const QUrl &url, c
     args << QStringLiteral("-b");
 
     // Set proxy
-    if (proxyType == NetworkAccessManager::HTTP_PROXY && !proxy.isEmpty() && !proxyOnlyForParsing)
+    if (!proxy.isEmpty() && !proxyOnlyForParsing)
     {
-        args << QStringLiteral("-p") << (QStringLiteral("http://") + proxy);
-    }
-    else if (proxyType == NetworkAccessManager::SOCKS5_PROXY && !proxy.isEmpty() && !proxyOnlyForParsing)
-    {
-        args << QStringLiteral("-p") << (QStringLiteral("socks5://") + proxy);
+        if (proxyType == NetworkAccessManager::HTTP_PROXY)
+        {
+            args << QStringLiteral("-p") << (QStringLiteral("http://") + proxy);
+        }
+        else if (proxyType == NetworkAccessManager::SOCKS5_PROXY)
+        {
+            args << QStringLiteral("-p") << (QStringLiteral("socks5://") + proxy);
+        }
     }
 
     // Output file
@@ -70,8 +70,8 @@ DownloaderHlsItem::DownloaderHlsItem(const QString &filepath, const QUrl &url, c
     // Run
     connect(&m_process, QOverload<int, QProcess::ExitStatus>::of(&QProcess::finished), this, &DownloaderHlsItem::onProcFinished);
     connect(&m_process, &QProcess::readyReadStandardOutput, this, &DownloaderHlsItem::readOutput);
-    connect(&m_process, &QProcess::errorOccurred, [&]() {
-        qDebug() <<"Fails to run hlsdl!\n" << m_process.errorString();
+    connect(&m_process, &QProcess::errorOccurred, [this]() {
+        qDebug() << "Fails to run hlsdl!\n" << m_process.errorString();
     });
     
     m_process.setWorkingDirectory(QFileInfo(newPath).absolutePath());
@@ -85,17 +85,16 @@ void DownloaderHlsItem::readOutput()
 {
     while (m_process.canReadLine())
     {
-        QByteArray line = m_process.readLine();
-        QJsonDocument info = QJsonDocument::fromJson(line);
-        if (info.isObject())
+        QJsonDocument info = QJsonDocument::fromJson(m_process.readLine());
+        if (!info.isObject())
+            continue;
+
+        QJsonObject obj = info.object();
+        int downloaded = obj[QStringLiteral("d_d")].toInt();
+        int total = obj[QStringLiteral("t_d")].toInt();
+        if (total)
         {
-            QJsonObject obj = info.object();
-            int i = obj[QStringLiteral("d_d")].toInt();
-            int total = obj[QStringLiteral("t_d")].toInt();
-            if (total)
-            {
-                setProgress(i * 100 / total);
-            }
+            setProgress(downloaded * 100 / total);
         }
     }
 }

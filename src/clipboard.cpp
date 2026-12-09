@@ -18,9 +18,8 @@
 #include <QClipboard>
 #include <QGuiApplication>
 
-Clipboard::Clipboard(QObject *parent) : QObject(parent)
+Clipboard::Clipboard(QObject *parent) : QObject(parent), m_clipboard(QGuiApplication::clipboard())
 {
-    m_clipboard = QGuiApplication::clipboard();
 }
 
 QString Clipboard::text()

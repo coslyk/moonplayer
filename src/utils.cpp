@@ -17,11 +17,7 @@
 #include "utils.h"
 #include <QCoreApplication>
 #include <QFile>
-#include <QNetworkRequest>
-#include <QNetworkReply>
-#include <QRegularExpression>
 #include <QStandardPaths>
-#include "accessManager.h"
 #include "dialogs.h"
 
 
@@ -55,27 +51,32 @@ QString Utils::environmentVariable(const QString& env)
 
 // Locations
 
+static QUrl standardLocationUrl(QStandardPaths::StandardLocation location)
+{
+    return QUrl::fromLocalFile(QStandardPaths::writableLocation(location));
+}
+
 QUrl Utils::desktopLocation()
 {
-    return QUrl::fromLocalFile(QStandardPaths::writableLocation(QStandardPaths::DesktopLocation));
+    return standardLocationUrl(QStandardPaths::DesktopLocation);
 }
 
 QUrl Utils::downloadLocation()
 {
-    return QUrl::fromLocalFile(QStandardPaths::writableLocation(QStandardPaths::DownloadLocation));
+    return standardLocationUrl(QStandardPaths::DownloadLocation);
 }
 
 QUrl Utils::homeLocation()
 {
-    return QUrl::fromLocalFile(QStandardPaths::writableLocation(QStandardPaths::HomeLocation));
+    return standardLocationUrl(QStandardPaths::HomeLocation);
 }
 
 QUrl Utils::movieLocation()
 {
-    return QUrl::fromLocalFile(QStandardPaths::writableLocation(QStandardPaths::MoviesLocation));
+    return standardLocationUrl(QStandardPaths::MoviesLocation);
 }
 
 QUrl Utils::musicLocation()
 {
-    return QUrl::fromLocalFile(QStandardPaths::writableLocation(QStandardPaths::MusicLocation));
+    return standardLocationUrl(QStandardPaths::MusicLocation);
 }

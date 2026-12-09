@@ -45,7 +45,7 @@ public:
     };
 
 public:
-    inline static PlaylistModel* instance(void) { return s_instance; };
+    inline static PlaylistModel* instance(void) { return s_instance; }
     
     PlaylistModel(QObject* parent = nullptr);
     

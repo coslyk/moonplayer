@@ -38,7 +38,7 @@ public:
     void processFileLists(const QByteArrayList& fileList);
 
 protected:
-    bool event(QEvent *e);
+    bool event(QEvent *e) override;
 
 private slots:
     void onNewConnection(void);

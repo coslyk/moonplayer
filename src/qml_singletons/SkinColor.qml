@@ -20,7 +20,7 @@ import QtQuick 2.7
 
 QtObject {
     // Palette object
-    property var sysPalette: SystemPalette { id: sysPalette; colorGroup: SystemPalette.Active }
+    property var sysPalette: SystemPalette { colorGroup: SystemPalette.Active }
 
     // theme from settings, 0 == Classic, 1 == Material, 2 == Win10
     property int theme: 1

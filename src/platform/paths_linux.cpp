@@ -17,8 +17,7 @@
 #include "paths.h"
 #include <QDir>
 #include <QCoreApplication>
-#include <QLibraryInfo>
-#include <QStandardPaths>
+#include <cstdlib>
 
 QString userResourcesPath()
 {

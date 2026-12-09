@@ -22,14 +22,12 @@
 
 
 FileDownloader::FileDownloader(const QString& filepath, const QUrl& url, QObject* parent) :
-    QObject(parent), m_file(filepath), m_url(url), m_lastPos(0)
+    QObject(parent), m_reply(nullptr), m_file(filepath), m_url(url), m_lastPos(0)
 {
     // Open file
-    m_reply = nullptr;
     if (!m_file.open(QFile::WriteOnly))
     {
         qDebug() << (QStringLiteral("Create file failed: ") + filepath);
-        return;
     }
 }
 
@@ -108,14 +106,12 @@ void FileDownloader::onFinished()
     // Pause or error?
     else if (m_reply->error() != QNetworkReply::NoError)
     {
-        QNetworkReply::NetworkError reason = m_reply->error();
-        
-        // Error?
-        if (reason != QNetworkReply::OperationCanceledError)
+        // OperationCanceledError means the download was paused; don't log it
+        if (m_reply->error() != QNetworkReply::OperationCanceledError)
         {
             qDebug() << (QStringLiteral("Http status code: %1\n%2\n").arg(QString::number(status), m_reply->errorString()));
         }
-        
+
         m_lastPos = m_file.size();
         m_reply->deleteLater();
         m_reply = nullptr;
@@ -140,9 +136,7 @@ void FileDownloader::onReadyRead()
 
 void FileDownloader::onDownloadProgressChanged(qint64 received, qint64 total)
 {
-    bool is_percentage = (total > 0);
-
-    if (is_percentage)  // Total size is known
+    if (total > 0)  // Total size is known
     {
         m_progress = (m_lastPos + received) * 100 / (m_lastPos + total);
     }

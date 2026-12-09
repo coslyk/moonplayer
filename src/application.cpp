@@ -101,26 +101,26 @@ void Application::processFileLists(const QByteArrayList& fileList)
 {
     Q_ASSERT(PlaylistModel::instance() != nullptr);
 
-    if (!fileList.isEmpty())
+    if (fileList.isEmpty())
+        return;
+
+    QList<QUrl> localFileUrls;
+
+    for (const auto& item : fileList)
     {
-        QList<QUrl> localFileUrls;
-
-        for (const auto& item : fileList)
+        if (item.startsWith("http://") || item.startsWith("https://"))
         {
-            if (item.startsWith("http://") || item.startsWith("https://"))
-            {
-                PlaylistModel::instance()->addUrl(QUrl::fromEncoded(item));
-            }
-            else
-            {
-                localFileUrls << QUrl::fromLocalFile(QString::fromLocal8Bit(item));
-            }
+            PlaylistModel::instance()->addUrl(QUrl::fromEncoded(item));
         }
-
-        if (!localFileUrls.isEmpty())
+        else
         {
-            PlaylistModel::instance()->addLocalFiles(localFileUrls);
+            localFileUrls << QUrl::fromLocalFile(QString::fromLocal8Bit(item));
         }
+    }
+
+    if (!localFileUrls.isEmpty())
+    {
+        PlaylistModel::instance()->addLocalFiles(localFileUrls);
     }
 }
 
@@ -132,7 +132,7 @@ void Application::onNewConnection()
 
     QLocalSocket *client = m_server->nextPendingConnection();
 
-    connect(client, &QLocalSocket::readChannelFinished, [=]() {
+    connect(client, &QLocalSocket::readChannelFinished, [this, client]() {
         QByteArrayList fileList = client->readAll().split('\n');
         client->close();
         client->deleteLater();
