@@ -35,6 +35,16 @@ if [ -z "$WINDEPLOYQT" ]; then
 fi
 "$WINDEPLOYQT" --release --qmldir src/qml "$BUNDLE/moonplayer.exe"
 
+# Point Qt at the deployed plugins and QML modules. Without this, Qt expects
+# them under <app dir>/share/qt6/ instead of where windeployqt put them, and
+# fails to find the QML modules at runtime.
+cat > "$BUNDLE/qt.conf" <<'EOF'
+[Paths]
+Prefix = .
+Plugins = .
+QmlImports = qml
+EOF
+
 # Copy every non-system DLL the executables, Qt plugins and other DLLs depend
 # on (libmpv, ffmpeg, OpenSSL, the MinGW runtime, ...).
 declare -A copied=()
