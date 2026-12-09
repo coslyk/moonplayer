@@ -1,7 +1,7 @@
 
 # CMake file reference: https://github.com/euler0/mini-cmake-qt
 
-cmake_minimum_required(VERSION 3.0)
+cmake_minimum_required(VERSION 3.21)
 
 
 # Basic information about project

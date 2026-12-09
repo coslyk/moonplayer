@@ -16,10 +16,8 @@ cp build/src/moonplayer.exe "$BUNDLE/"
 cp "$MINGW_PREFIX/bin/ffmpeg.exe" "$BUNDLE/"
 cp src/scripts/update-parsers.ps1 "$BUNDLE/"
 
-# Bundle hlsdl
-curl -fLo hlsdl.7z https://github.com/coslyk/moonplayer/releases/download/hlsdl-0.27/hlsdl-0.27-883acbd-win32-static-xpmod-sse.7z
-7z e hlsdl.7z -o"$BUNDLE" hlsdl.exe
-rm -f hlsdl.7z
+# Bundle hlsdl (built from the submodule)
+cp build/3rdparty/hlsdl/hlsdl.exe "$BUNDLE/"
 
 # Bundle Qt libraries, plugins and QML modules
 WINDEPLOYQT=""

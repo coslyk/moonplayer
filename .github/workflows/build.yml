@@ -33,7 +33,7 @@ jobs:
             mingw-w64-ucrt-x86_64-mpv
             mingw-w64-ucrt-x86_64-ffmpeg
             mingw-w64-ucrt-x86_64-curl
-            mingw-w64-ucrt-x86_64-7zip
+            mingw-w64-ucrt-x86_64-openssl
 
       - name: Install Linux dependencies
         if: matrix.os == 'ubuntu-22.04'
@@ -91,4 +91,4 @@ jobs:
         run: |
           set -e
           curl -Lo upload.sh https://github.com/probonopd/uploadtool/raw/master/upload.sh
-          bash upload.sh MoonPlayer*
+          bash upload.sh MoonPlayer*.exe moonplayer*.deb
