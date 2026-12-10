@@ -36,16 +36,19 @@ set(SOURCE_FILES
 if (APPLE)
     list(APPEND SOURCE_FILES
         platform/graphics_mac.cpp
+        platform/screensaver_mac.cpp
         platform/paths_mac.cpp
     )
 elseif (UNIX AND NOT APPLE)
     list(APPEND SOURCE_FILES
         platform/graphics_linux.cpp
+        platform/screensaver_linux.cpp
         platform/paths_linux.cpp
     )
 elseif (WIN32)
     list(APPEND SOURCE_FILES
         platform/graphics_win.cpp
+        platform/screensaver_win.cpp
         platform/paths_win.cpp
     )
 endif()
@@ -155,6 +158,14 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
     Qt6::OpenGL
     ${MPV_LIBRARY}
     Danmaku2AssCPP)
+
+if (UNIX AND NOT APPLE)
+    target_link_libraries(${PROJECT_NAME} PRIVATE Qt6::DBus)
+endif()
+
+if (APPLE)
+    target_link_libraries(${PROJECT_NAME} PRIVATE "-framework IOKit")
+endif()
 
 fix_win_compiler()
 

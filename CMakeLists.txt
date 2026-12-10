@@ -41,6 +41,9 @@ add_definitions(-DQT_NO_CAST_FROM_ASCII)
 fix_project_version()
 
 find_package(Qt6 REQUIRED COMPONENTS Gui Qml Quick OpenGL Network LinguistTools)
+if (UNIX AND NOT APPLE)
+    find_package(Qt6 REQUIRED COMPONENTS DBus)
+endif()
 find_package(Qt6Gui REQUIRED)
 find_package(MPV REQUIRED)
 
