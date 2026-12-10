@@ -23,6 +23,8 @@ import com.github.coslyk.moonplayer
 
 Item {
 
+    property MpvObject mpvObject: null
+
     // Player settings
     QSettings.Settings {
         id: playerSettings
@@ -32,6 +34,7 @@ Item {
         property alias url_open_mode: openUrlComboBox.currentIndex
         property alias parser: parserComboBox.currentIndex
         property alias autoplay: autoplayCheckBox.checked
+        property alias stop_screensaver: stopScreensaverCheckBox.checked
     }
     
     // Video settings
@@ -137,6 +140,14 @@ Item {
                 text: qsTr("Play videos after being added to playlist")
                 checked: true
                 Layout.columnSpan: 2
+            }
+
+            CheckBox {
+                id: stopScreensaverCheckBox
+                text: qsTr("Prevent the screen from turning off while playing")
+                checked: true
+                Layout.columnSpan: 2
+                onToggled: if (mpvObject) mpvObject.setStopScreensaver(checked)
             }
 
             // Video and audio
