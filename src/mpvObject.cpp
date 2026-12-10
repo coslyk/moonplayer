@@ -30,6 +30,7 @@
 #include "danmakuLoader.h"
 #include "playlistModel.h"
 #include "platform/graphics.h"
+#include "platform/screensaver.h"
 
 
 /* MPV Renderer */
@@ -120,6 +121,9 @@ MpvObject::MpvObject(QQuickItem * parent) : QQuickFramebufferObject(parent)
     
     // Access settings
     QSettings settings;
+
+    // Stop the screen saver while a video is playing
+    m_stopScreensaver = settings.value(QStringLiteral("player/stop_screensaver"), true).toBool();
 
     // set mpv options
     m_mpv.set_option("ytdl", false);           // We handle video url parsing
@@ -307,6 +311,19 @@ void MpvObject::setSubVisible(bool subVisible)
     emit subVisibleChanged();
 }
 
+// Prevent the screen from turning off while a video is playing
+void MpvObject::setStopScreensaver(bool enabled)
+{
+    m_stopScreensaver = enabled;
+    updateScreenSaver();
+}
+
+void MpvObject::updateScreenSaver(void)
+{
+    bool playing = (m_state == VIDEO_PLAYING || m_state == TV_PLAYING);
+    ScreenSaver::setInhibited(m_stopScreensaver && playing);
+}
+
 
 // Add audio track
 void MpvObject::addAudioTrack(const QUrl& url)
@@ -419,6 +436,7 @@ void MpvObject::onMpvEvent()
         case MPV_EVENT_FILE_LOADED:
             m_state = VIDEO_PLAYING;
             emit stateChanged();
+            updateScreenSaver();
             break;
 
         case MPV_EVENT_END_FILE:
@@ -440,6 +458,7 @@ void MpvObject::onMpvEvent()
             {
                 m_state = STOPPED;
                 emit stateChanged();
+                updateScreenSaver();
             }
             break;
         }
@@ -521,6 +540,7 @@ void MpvObject::onMpvEvent()
                     m_state = VIDEO_PLAYING;
                 }
                 emit stateChanged();
+                updateScreenSaver();
             }
 
             else if (strcmp(prop->name,"paused-for-cache") == 0)

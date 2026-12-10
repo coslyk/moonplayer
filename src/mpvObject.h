@@ -80,6 +80,7 @@ public slots:
     void reloadDanmaku(bool top, bool bottom, bool scrolling, double reservedArea, const QStringList& blockWords);
     void setProperty(const QString& name, const QVariant& value);
     void showText(const QByteArray &text);
+    void setStopScreensaver(bool enabled);
 
 signals:
     void audioTracksChanged(void);
@@ -94,12 +95,14 @@ signals:
 private:
     Q_INVOKABLE void onMpvEvent(void);
     void handleMpvError(int code);
+    void updateScreenSaver(void);
     
     Mpv::Handle m_mpv;
     
     State m_state = STOPPED;
     mpv_end_file_reason m_endFileReason = MPV_END_FILE_REASON_STOP;
     bool m_subVisible = true;
+    bool m_stopScreensaver = true;
     int m_volume;
     int m_danmakuDisallowMode = 0;
     int64_t m_time;
