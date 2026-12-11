@@ -36,7 +36,10 @@ watching long videos without touching input devices.
   continuous playback keeps the state, so inhibition does not flicker).
 - Release when paused, stopped, playback ends, or an error returns mpv
   to idle.
-- Toggling the option during playback takes effect immediately.
+- The option is re-read from QSettings on every playback-state change,
+  so an edit applies from the next transition (next file, pause/resume,
+  stop); edits made during uninterrupted playback do not apply until
+  such a transition (QSettings offers no change notification).
 - On process exit or crash the OS releases the inhibition automatically
   (thread-bound execution state, D-Bus connection lifetime, IOKit
   assertion lifetime).
@@ -49,16 +52,14 @@ watching long videos without touching input devices.
   text `qsTr("Prevent the screen from turning off while playing")`,
   bound via `Qt.labs.settings` alias `stop_screensaver` in category
   `player` (QSettings key `player/stop_screensaver`), `checked: true`
-  as the default. `Sidebar.qml` passes its `mpv` object to the Settings
-  page (same pattern as `VideoOptions.qml`); the checkbox calls
-  `mpvObject.setStopScreensaver(checked)` on toggle.
-- **Playback logic** in `MpvObject`: constructor reads
-  `player/stop_screensaver` (default `true`) into `m_stopScreensaver`;
-  new public slot `setStopScreensaver(bool)`; private
-  `updateScreenSaver()` computes
-  `ScreenSaver::setInhibited(m_stopScreensaver && playing)` and is
+  as the default. The Settings page holds no reference to the player
+  object; the checkbox only persists the value.
+- **Playback logic** in `MpvObject`: private `updateScreenSaver()`
+  reads `player/stop_screensaver` (default `true`) from QSettings and
+  calls `ScreenSaver::setInhibited(stopScreensaver && playing)`; it is
   called from `onMpvEvent()` after the state transitions that matter
   (`MPV_EVENT_FILE_LOADED`, `pause` property change, `MPV_EVENT_IDLE`).
+  There is no QML→C++ setter and no cached setting value.
 - **Platform module**: new `src/platform/screensaver.h` declaring
   `ScreenSaver::setInhibited(bool)` (idempotent), with per-platform
   implementations selected in `src/CMakeLists.txt`:
@@ -85,6 +86,10 @@ watching long videos without touching input devices.
 - Option default: enabled.
 - Pausing releases the inhibition (mpv "yes" semantics); explicitly
   approved — the screen may turn off while paused.
+- Revision 2026-12-11 (user feedback): the option must be read inside
+  `MpvObject` via QSettings; `Settings.qml` must not receive the player
+  object. Consequence: setting edits apply at the next playback-state
+  change rather than instantly.
 
 ## Verification
 

@@ -23,8 +23,6 @@ import com.github.coslyk.moonplayer
 
 Item {
 
-    property MpvObject mpvObject: null
-
     // Player settings
     QSettings.Settings {
         id: playerSettings
@@ -147,7 +145,6 @@ Item {
                 text: qsTr("Prevent the screen from turning off while playing")
                 checked: true
                 Layout.columnSpan: 2
-                onToggled: if (mpvObject) mpvObject.setStopScreensaver(checked)
             }
 
             // Video and audio

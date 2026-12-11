@@ -69,7 +69,7 @@ Control {
         }
 
         // Settings
-        Settings { mpvObject: mpv }
+        Settings {}
 
         // Explorer
         Explorer {}

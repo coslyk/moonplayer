@@ -122,9 +122,6 @@ MpvObject::MpvObject(QQuickItem * parent) : QQuickFramebufferObject(parent)
     // Access settings
     QSettings settings;
 
-    // Stop the screen saver while a video is playing
-    m_stopScreensaver = settings.value(QStringLiteral("player/stop_screensaver"), true).toBool();
-
     // set mpv options
     m_mpv.set_option("ytdl", false);           // We handle video url parsing
     m_mpv.set_option("pause", false);          // Always play when a new file is opened
@@ -312,16 +309,12 @@ void MpvObject::setSubVisible(bool subVisible)
 }
 
 // Prevent the screen from turning off while a video is playing
-void MpvObject::setStopScreensaver(bool enabled)
-{
-    m_stopScreensaver = enabled;
-    updateScreenSaver();
-}
-
 void MpvObject::updateScreenSaver(void)
 {
+    QSettings settings;
+    bool stopScreensaver = settings.value(QStringLiteral("player/stop_screensaver"), true).toBool();
     bool playing = (m_state == VIDEO_PLAYING || m_state == TV_PLAYING);
-    ScreenSaver::setInhibited(m_stopScreensaver && playing);
+    ScreenSaver::setInhibited(stopScreensaver && playing);
 }
 
 
