@@ -66,6 +66,7 @@ For building:
     - cmake
     - qt6-base-dev
     - qt6-base-private-dev
+    - zlib1g-dev
     - qt6-declarative-dev
     - qt6-declarative-private-dev
     - qt6-tools-dev

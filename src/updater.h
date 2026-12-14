@@ -113,6 +113,7 @@ private:
     QNetworkReply* m_downloadReply;
     int m_downloadRedirects;
     int m_lastPercent;
+    bool m_downloadWriteError;
     bool m_anyUpdated;
 };
 

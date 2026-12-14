@@ -39,6 +39,45 @@ const int kComponentCount = 3;
 const int kMaxRedirects = 5;
 const int kTransferTimeoutMs = 60000;
 
+// Replace a file without destroying the old one until the new copy exists
+bool replaceFile(const QString& sourcePath, const QString& destinationPath, QString* error)
+{
+    const QString newPath = destinationPath + QStringLiteral(".new");
+    const QString oldPath = destinationPath + QStringLiteral(".old");
+
+    QFile::remove(newPath);
+    if (!QFile::copy(sourcePath, newPath))
+    {
+        if (error)
+            *error = QStringLiteral("Cannot copy to \"%1\".").arg(newPath);
+        return false;
+    }
+
+    QFile::remove(oldPath);
+    const bool hadOldFile = QFile::exists(destinationPath);
+    if (hadOldFile && !QFile::rename(destinationPath, oldPath))
+    {
+        QFile::remove(newPath);
+        if (error)
+            *error = QStringLiteral("Cannot replace \"%1\".").arg(destinationPath);
+        return false;
+    }
+
+    if (!QFile::rename(newPath, destinationPath))
+    {
+        if (hadOldFile)
+            QFile::rename(oldPath, destinationPath);
+        QFile::remove(newPath);
+        if (error)
+            *error = QStringLiteral("Cannot replace \"%1\".").arg(destinationPath);
+        return false;
+    }
+
+    if (hadOldFile)
+        QFile::remove(oldPath);
+    return true;
+}
+
 } // namespace
 
 
@@ -52,6 +91,7 @@ Updater::Updater(QObject* parent) :
     m_downloadReply(nullptr),
     m_downloadRedirects(0),
     m_lastPercent(-1),
+    m_downloadWriteError(false),
     m_anyUpdated(false)
 {
     m_components << Component{QStringLiteral("lux"), QStringLiteral("iawia002/lux")}
@@ -311,6 +351,7 @@ void Updater::downloadAsset()
     m_downloadPath = m_tempDir + QLatin1Char('/') + m_assetName;
     m_downloadRedirects = 0;
     m_lastPercent = -1;
+    m_downloadWriteError = false;
 
     if (m_downloadFile)
     {
@@ -339,8 +380,11 @@ void Updater::startDownload(const QUrl& url)
     m_downloadReply = reply;
 
     connect(reply, &QNetworkReply::readyRead, this, [this, reply]() {
-        if (m_downloadFile)
-            m_downloadFile->write(reply->readAll());
+        if (!m_downloadFile)
+            return;
+        const QByteArray data = reply->readAll();
+        if (!data.isEmpty() && m_downloadFile->write(data) != data.size())
+            m_downloadWriteError = true;
     });
 
     connect(reply, &QNetworkReply::downloadProgress, this, [this](qint64 received, qint64 total) {
@@ -397,6 +441,7 @@ void Updater::onDownloadFinished()
                 }
             }
             m_lastPercent = -1;
+            m_downloadWriteError = false;
             startDownload(resolved);
             return;
         }
@@ -408,8 +453,12 @@ void Updater::onDownloadFinished()
 
     if (m_downloadFile)
     {
-        m_downloadFile->write(reply->readAll());
+        const QByteArray remaining = reply->readAll();
+        if (!remaining.isEmpty() && m_downloadFile->write(remaining) != remaining.size())
+            m_downloadWriteError = true;
         m_downloadFile->close();
+        if (m_downloadFile->error() != QFileDevice::NoError)
+            m_downloadWriteError = true;
     }
 
     const bool ok = reply->error() == QNetworkReply::NoError && status == 200;
@@ -421,6 +470,12 @@ void Updater::onDownloadFinished()
         qWarning("Download failed for %s: HTTP %d, %s",
                  qUtf8Printable(m_assetName), status, qUtf8Printable(errorString));
         fail(tr("Network error: %1").arg(errorString));
+        return;
+    }
+
+    if (m_downloadWriteError)
+    {
+        fail(tr("Cannot write %1.").arg(m_downloadPath));
         return;
     }
 
@@ -493,13 +548,8 @@ bool Updater::installLux(const QString& archivePath, QString* error)
     const QString destination = userResourcesPath()
                               + QLatin1Char('/') + QFileInfo(found).fileName();
     QDir().mkpath(userResourcesPath());
-    QFile::remove(destination);
-    if (!QFile::copy(found, destination))
-    {
-        if (error)
-            *error = QStringLiteral("Cannot copy to \"%1\".").arg(destination);
+    if (!replaceFile(found, destination, error))
         return false;
-    }
 
 #ifndef Q_OS_WIN
     QFile::setPermissions(destination,
@@ -520,13 +570,8 @@ bool Updater::installYtdlp(const QString& downloadedPath, QString* error)
 #endif
 
     QDir().mkpath(userResourcesPath());
-    QFile::remove(destination);
-    if (!QFile::copy(downloadedPath, destination))
-    {
-        if (error)
-            *error = QStringLiteral("Cannot copy to \"%1\".").arg(destination);
+    if (!replaceFile(downloadedPath, destination, error))
         return false;
-    }
 
 #ifndef Q_OS_WIN
     QFile::setPermissions(destination,

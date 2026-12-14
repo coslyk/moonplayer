@@ -19,7 +19,12 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
-#include <QtCore/private/qzipreader_p.h>
+// QZipReader moved from QtGui to QtCore in Qt 6.6
+#if __has_include(<QtCore/private/qzipreader_p.h>)
+#  include <QtCore/private/qzipreader_p.h>
+#else
+#  include <QtGui/private/qzipreader_p.h>
+#endif
 #include <cstring>
 #include <zlib.h>
 
