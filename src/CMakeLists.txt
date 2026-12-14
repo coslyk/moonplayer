@@ -25,7 +25,6 @@ set(SOURCE_FILES
     main.cpp
     mpvObject.cpp
     parserBase.cpp
-    parserLux.cpp
     parserYtdlp.cpp
     playlistModel.cpp
     plugin.cpp
@@ -160,8 +159,7 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
     Qt6::Network
     Qt6::OpenGL
     ${MPV_LIBRARY}
-    Danmaku2AssCPP
-    ZLIB::ZLIB)
+    Danmaku2AssCPP)
 
 if (UNIX AND NOT APPLE)
     target_link_libraries(${PROJECT_NAME} PRIVATE Qt6::DBus)

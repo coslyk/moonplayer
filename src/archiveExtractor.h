@@ -25,9 +25,6 @@ namespace ArchiveExtractor
 // Extract a zip archive into destinationDir, creating it if needed.
 bool extractZip(const QString& archivePath, const QString& destinationDir, QString* errorMessage);
 
-// Extract a tar.gz archive into destinationDir, creating it if needed.
-bool extractTarGz(const QString& archivePath, const QString& destinationDir, QString* errorMessage);
-
 }
 
 #endif // ARCHIVEEXTRACTOR_H

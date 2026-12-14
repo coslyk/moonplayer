@@ -48,7 +48,6 @@ if (UNIX AND NOT APPLE)
 endif()
 find_package(Qt6Gui REQUIRED)
 find_package(MPV REQUIRED)
-find_package(ZLIB REQUIRED)
 
 add_subdirectory(3rdparty)
 add_subdirectory(src)

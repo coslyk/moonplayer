@@ -19,7 +19,6 @@
 #include "archiveExtractor.h"
 #include "platform/paths.h"
 #include <QDir>
-#include <QDirIterator>
 #include <QFile>
 #include <QFileInfo>
 #include <QJsonArray>
@@ -35,7 +34,7 @@
 namespace
 {
 
-const int kComponentCount = 3;
+const int kComponentCount = 2;
 const int kMaxRedirects = 5;
 const int kTransferTimeoutMs = 60000;
 
@@ -94,8 +93,7 @@ Updater::Updater(QObject* parent) :
     m_downloadWriteError(false),
     m_anyUpdated(false)
 {
-    m_components << Component{QStringLiteral("lux"), QStringLiteral("iawia002/lux")}
-                 << Component{QStringLiteral("yt-dlp"), QStringLiteral("yt-dlp/yt-dlp")}
+    m_components << Component{QStringLiteral("yt-dlp"), QStringLiteral("yt-dlp/yt-dlp")}
                  << Component{QStringLiteral("plugins"), QStringLiteral("coslyk/moonplayer-plugins")};
 }
 
@@ -260,46 +258,6 @@ Updater::ReleaseAsset Updater::selectAsset(const Component& component) const
     }
 
     const QString arch = QSysInfo::currentCpuArchitecture();
-
-    if (component.id == QStringLiteral("lux"))
-    {
-        QString suffix;
-#if defined(Q_OS_WIN)
-        if (arch == QStringLiteral("x86_64"))
-            suffix = QStringLiteral("Windows_x86_64.zip");
-        else if (arch == QStringLiteral("i386"))
-            suffix = QStringLiteral("Windows_i386.zip");
-        else if (arch == QStringLiteral("arm64"))
-            suffix = QStringLiteral("Windows_arm64.zip");
-        else if (arch == QStringLiteral("arm"))
-            suffix = QStringLiteral("Windows_armv6.zip");
-#elif defined(Q_OS_MACOS)
-        if (arch == QStringLiteral("x86_64"))
-            suffix = QStringLiteral("Darwin_x86_64.tar.gz");
-        else if (arch == QStringLiteral("arm64"))
-            suffix = QStringLiteral("Darwin_arm64.tar.gz");
-#else
-        if (arch == QStringLiteral("x86_64"))
-            suffix = QStringLiteral("Linux_x86_64.tar.gz");
-        else if (arch == QStringLiteral("i386"))
-            suffix = QStringLiteral("Linux_i386.tar.gz");
-        else if (arch == QStringLiteral("arm64"))
-            suffix = QStringLiteral("Linux_arm64.tar.gz");
-        else if (arch == QStringLiteral("arm"))
-            suffix = QStringLiteral("Linux_armv6.tar.gz");
-#endif
-
-        if (suffix.isEmpty())
-            return ReleaseAsset();
-
-        const QString tail = QLatin1Char('_') + suffix;
-        for (const ReleaseAsset& asset : m_assets)
-        {
-            if (asset.name.startsWith(QStringLiteral("lux_")) && asset.name.endsWith(tail))
-                return asset;
-        }
-        return ReleaseAsset();
-    }
 
     if (component.id == QStringLiteral("yt-dlp"))
     {
@@ -491,9 +449,7 @@ void Updater::installCurrent()
 
     QString error;
     bool ok = false;
-    if (component.id == QStringLiteral("lux"))
-        ok = installLux(m_downloadPath, &error);
-    else if (component.id == QStringLiteral("yt-dlp"))
+    if (component.id == QStringLiteral("yt-dlp"))
         ok = installYtdlp(m_downloadPath, &error);
     else
         ok = installPlugins(m_downloadPath, &error);
@@ -510,54 +466,6 @@ void Updater::installCurrent()
     m_anyUpdated = true;
     setProgress((m_componentIndex + 1) * 100 / kComponentCount);
     checkComponent(m_componentIndex + 1);
-}
-
-
-bool Updater::installLux(const QString& archivePath, QString* error)
-{
-    const QString extractDir = m_tempDir + QStringLiteral("/extract-lux");
-    QDir(extractDir).removeRecursively();
-    QDir().mkpath(extractDir);
-
-    const bool extracted = m_assetName.endsWith(QStringLiteral(".zip"))
-        ? ArchiveExtractor::extractZip(archivePath, extractDir, error)
-        : ArchiveExtractor::extractTarGz(archivePath, extractDir, error);
-    if (!extracted)
-        return false;
-
-    QString found;
-    QDirIterator it(extractDir, QDir::Files, QDirIterator::Subdirectories);
-    while (it.hasNext())
-    {
-        const QString filePath = it.next();
-        const QString fileName = QFileInfo(filePath).fileName();
-        if (fileName == QStringLiteral("lux") || fileName == QStringLiteral("lux.exe"))
-        {
-            found = filePath;
-            break;
-        }
-    }
-
-    if (found.isEmpty())
-    {
-        if (error)
-            *error = QStringLiteral("lux binary not found in archive.");
-        return false;
-    }
-
-    const QString destination = userResourcesPath()
-                              + QLatin1Char('/') + QFileInfo(found).fileName();
-    QDir().mkpath(userResourcesPath());
-    if (!replaceFile(found, destination, error))
-        return false;
-
-#ifndef Q_OS_WIN
-    QFile::setPermissions(destination,
-                          QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner |
-                          QFile::ReadGroup | QFile::ExeGroup |
-                          QFile::ReadOther | QFile::ExeOther);
-#endif
-    return true;
 }
 
 

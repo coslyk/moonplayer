@@ -110,8 +110,6 @@ sudo make install
 
 - [yk-dlp](https://github.com/yt-dlp/yt-dlp) (License: Unlicense)
 
-- [lux](https://github.com/iawia002/lux) (License: MIT)
-
 - [hlsdl](https://github.com/selsta/hlsdl) (License: MIT)
 
 - [Danmaku2Ass-Cpp](https://github.com/coslyk/danmaku2ass_cpp) (License: WTFPL)
