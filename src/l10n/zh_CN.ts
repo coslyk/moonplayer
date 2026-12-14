@@ -627,12 +627,85 @@ URL: %1
     </message>
 </context>
 <context>
-    <name>Utils</name>
+    <name>UpdateDialog</name>
     <message>
-        <location filename="../utils.cpp" line="31"/>
-        <location filename="../utils.cpp" line="41"/>
+        <location filename="../qml/UpdateDialog.qml" line="32"/>
         <source>Update plugins</source>
         <translation type="unfinished">更新插件</translation>
+    </message>
+</context>
+<context>
+    <name>Updater</name>
+    <message>
+        <location filename="../updater.cpp" line="106"/>
+        <source>Checking %1 for updates…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../updater.cpp" line="149"/>
+        <location filename="../updater.cpp" line="157"/>
+        <location filename="../updater.cpp" line="165"/>
+        <source>Cannot get the latest version of %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../updater.cpp" line="173"/>
+        <source>%1 is up to date.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../updater.cpp" line="182"/>
+        <source>No download available for this platform.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../updater.cpp" line="325"/>
+        <location filename="../updater.cpp" line="395"/>
+        <source>Cannot write %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../updater.cpp" line="361"/>
+        <source>Downloading %1… %2%</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../updater.cpp" line="405"/>
+        <location filename="../updater.cpp" line="423"/>
+        <source>Network error: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../updater.cpp" line="405"/>
+        <source>Too many redirects.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../updater.cpp" line="435"/>
+        <source>Installing %1…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../updater.cpp" line="448"/>
+        <source>Failed to install %1: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../updater.cpp" line="554"/>
+        <source>Finished. You need to restart MoonPlayer to load the new plugins.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../updater.cpp" line="555"/>
+        <source>All components are up to date.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>Utils</name>
+    <message>
+        <source>Update plugins</source>
+        <translation type="obsolete">更新插件</translation>
     </message>
 </context>
 <context>

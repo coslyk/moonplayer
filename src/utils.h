@@ -28,9 +28,6 @@ class Utils : public QObject
     QML_SINGLETON
     
 public:
-    // Update video parsers
-    Q_INVOKABLE static void updateParser(void);
-    
     // Get environment variable
     Q_INVOKABLE static QString environmentVariable(const QString& env);
 

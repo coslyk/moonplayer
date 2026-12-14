@@ -14,7 +14,6 @@ mkdir -p "$BUNDLE"
 # Copy binary files
 cp build/src/moonplayer.exe "$BUNDLE/"
 cp "$MINGW_PREFIX/bin/ffmpeg.exe" "$BUNDLE/"
-cp src/scripts/update-parsers.ps1 "$BUNDLE/"
 
 # Bundle hlsdl (built from the submodule)
 cp build/3rdparty/hlsdl/hlsdl.exe "$BUNDLE/"

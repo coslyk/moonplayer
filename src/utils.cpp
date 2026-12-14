@@ -15,32 +15,7 @@
  */
 
 #include "utils.h"
-#include <QCoreApplication>
-#include <QFile>
 #include <QStandardPaths>
-#include "dialogs.h"
-
-
-void Utils::updateParser()
-{
-    Q_ASSERT(Dialogs::instance() != nullptr);
-    QStringList args;
-#ifdef Q_OS_WIN
-    args << QStringLiteral("-ExecutionPolicy") << QStringLiteral("RemoteSigned");
-    args << QStringLiteral("-File") << (QCoreApplication::applicationDirPath() + QStringLiteral("/update-parsers.ps1"));
-    Dialogs::instance()->consoleDialog(tr("Update plugins"), QStringLiteral("powershell"), args);
-#else
-    static QString shell;
-    if (shell.isNull())
-    {
-        QFile f(QStringLiteral(":/scripts/update-parsers.sh"));
-        f.open(QFile::ReadOnly);
-        shell = QString::fromLatin1(f.readAll());
-    }
-    args << QStringLiteral("-c") << shell;
-    Dialogs::instance()->consoleDialog(tr("Update plugins"), QStringLiteral("sh"), args);
-#endif
-}
 
 
 QString Utils::environmentVariable(const QString& env)

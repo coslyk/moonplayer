@@ -58,7 +58,6 @@ endif()
 # QML files
 set(QML_FILES
     qml/main.qml
-    qml/ConsoleDialog.qml
     qml/ControlBar.qml
     qml/CoverArea.qml
     qml/Downloader.qml
@@ -98,7 +97,6 @@ endif()
 qt_add_executable(${PROJECT_NAME}
     ${SOURCE_FILES}
     ${QM_FILES}
-    resources_qt6.qrc
     l10n/l10n.qrc
     ${META_FILES_TO_INCLUDE})
 
