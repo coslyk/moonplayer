@@ -40,12 +40,15 @@ add_definitions(-DQT_NO_CAST_FROM_ASCII)
 # Set PROJECT_VERSION_PATCH and PROJECT_VERSION_TWEAK to 0 if not present, needed by add_project_meta
 fix_project_version()
 
+# QZipReader lives in QtCore's private headers
+set(QT_FIND_PRIVATE_MODULES ON)
 find_package(Qt6 REQUIRED COMPONENTS Gui Qml Quick OpenGL Network LinguistTools)
 if (UNIX AND NOT APPLE)
     find_package(Qt6 REQUIRED COMPONENTS DBus)
 endif()
 find_package(Qt6Gui REQUIRED)
 find_package(MPV REQUIRED)
+find_package(ZLIB REQUIRED)
 
 add_subdirectory(3rdparty)
 add_subdirectory(src)

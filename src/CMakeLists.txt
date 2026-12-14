@@ -12,6 +12,7 @@ include_directories(${PROJECT_SOURCE_DIR}/3rdparty/danmaku2ass_cpp/include)
 set(SOURCE_FILES
     accessManager.cpp
     application.cpp
+    archiveExtractor.cpp
     clipboard.cpp
     danmakuLoader.cpp
     dialogs.cpp
@@ -151,13 +152,15 @@ qt_add_qml_module(${PROJECT_NAME}
 # Link
 target_link_libraries(${PROJECT_NAME} PRIVATE
     Qt6::Core
+    Qt6::CorePrivate
     Qt6::Qml
     Qt6::Quick
     Qt6::Gui
     Qt6::Network
     Qt6::OpenGL
     ${MPV_LIBRARY}
-    Danmaku2AssCPP)
+    Danmaku2AssCPP
+    ZLIB::ZLIB)
 
 if (UNIX AND NOT APPLE)
     target_link_libraries(${PROJECT_NAME} PRIVATE Qt6::DBus)
