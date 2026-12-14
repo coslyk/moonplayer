@@ -83,9 +83,9 @@ Window
         window: window
     }
 
-    // Console dialog
-    ConsoleDialog {
-        id: consoleDialog
+    // Update plugins dialog
+    UpdateDialog {
+        id: updateDialog
 
         // Center in parent
         x: (parent.width - width) / 2;
@@ -209,7 +209,7 @@ Window
         Action { text: qsTr("Subtitle and danmaku"); onTriggered: sidebar.openSubtitles() }
         Action { text: qsTr("Settings"); onTriggered: sidebar.openSettings() }
         MenuSeparator { padding: 0 }
-        Action { text: qsTr("Update plugins"); onTriggered: Utils.updateParser() }
+        Action { text: qsTr("Update plugins"); onTriggered: Updater.start() }
         Action { text: qsTr("Shortcuts"); onTriggered: shortcutsDialog.visible = true }
         Action { text: qsTr("Browser Ext."); onTriggered: Qt.openUrlExternally("https://coslyk.github.io/moonplayer.html#browser_extension") }
         Action { text: qsTr("Homepage"); onTriggered: Qt.openUrlExternally("https://coslyk.github.io/moonplayer.html") }

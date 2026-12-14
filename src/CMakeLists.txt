@@ -29,6 +29,7 @@ set(SOURCE_FILES
     parserYtdlp.cpp
     playlistModel.cpp
     plugin.cpp
+    updater.cpp
     utils.cpp
     websiteSettings.cpp
 )
@@ -72,6 +73,7 @@ set(QML_FILES
     qml/Sidebar.qml
     qml/SubtitlesAndDanmaku.qml
     qml/TextInputDialog.qml
+    qml/UpdateDialog.qml
     qml/VideoOptions.qml
     qml_singletons/SkinColor.qml
 )
