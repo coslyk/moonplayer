@@ -637,66 +637,67 @@ URL: %1
 <context>
     <name>Updater</name>
     <message>
-        <location filename="../updater.cpp" line="106"/>
+        <location filename="../updater.cpp" line="146"/>
         <source>Checking %1 for updates…</source>
         <translation type="unfinished">正在检查 %1 更新…</translation>
     </message>
     <message>
-        <location filename="../updater.cpp" line="149"/>
-        <location filename="../updater.cpp" line="157"/>
-        <location filename="../updater.cpp" line="165"/>
+        <location filename="../updater.cpp" line="189"/>
+        <location filename="../updater.cpp" line="197"/>
+        <location filename="../updater.cpp" line="205"/>
         <source>Cannot get the latest version of %1.</source>
         <translation type="unfinished">无法获取 %1 的最新版本。</translation>
     </message>
     <message>
-        <location filename="../updater.cpp" line="173"/>
+        <location filename="../updater.cpp" line="213"/>
         <source>%1 is up to date.</source>
         <translation type="unfinished">%1 已是最新版本。</translation>
     </message>
     <message>
-        <location filename="../updater.cpp" line="182"/>
+        <location filename="../updater.cpp" line="222"/>
         <source>No download available for this platform.</source>
         <translation type="unfinished">当前平台没有可用的下载。</translation>
     </message>
     <message>
-        <location filename="../updater.cpp" line="325"/>
-        <location filename="../updater.cpp" line="395"/>
+        <location filename="../updater.cpp" line="366"/>
+        <location filename="../updater.cpp" line="439"/>
+        <location filename="../updater.cpp" line="478"/>
         <source>Cannot write %1.</source>
         <translation type="unfinished">无法写入 %1。</translation>
     </message>
     <message>
-        <location filename="../updater.cpp" line="361"/>
+        <location filename="../updater.cpp" line="405"/>
         <source>Downloading %1… %2%</source>
         <translation type="unfinished">正在下载 %1… %2%</translation>
     </message>
     <message>
-        <location filename="../updater.cpp" line="405"/>
-        <location filename="../updater.cpp" line="423"/>
+        <location filename="../updater.cpp" line="450"/>
+        <location filename="../updater.cpp" line="472"/>
         <source>Network error: %1</source>
         <translation type="unfinished">网络错误：%1</translation>
     </message>
     <message>
-        <location filename="../updater.cpp" line="405"/>
+        <location filename="../updater.cpp" line="450"/>
         <source>Too many redirects.</source>
         <translation type="unfinished">重定向次数过多。</translation>
     </message>
     <message>
-        <location filename="../updater.cpp" line="435"/>
+        <location filename="../updater.cpp" line="490"/>
         <source>Installing %1…</source>
         <translation type="unfinished">正在安装 %1…</translation>
     </message>
     <message>
-        <location filename="../updater.cpp" line="448"/>
+        <location filename="../updater.cpp" line="503"/>
         <source>Failed to install %1: %2</source>
         <translation type="unfinished">安装 %1 失败：%2</translation>
     </message>
     <message>
-        <location filename="../updater.cpp" line="554"/>
+        <location filename="../updater.cpp" line="599"/>
         <source>Finished. You need to restart MoonPlayer to load the new plugins.</source>
         <translation type="unfinished">更新完成。需要重启 MoonPlayer 才能加载新插件。</translation>
     </message>
     <message>
-        <location filename="../updater.cpp" line="555"/>
+        <location filename="../updater.cpp" line="600"/>
         <source>All components are up to date.</source>
         <translation type="unfinished">所有组件均为最新版本。</translation>
     </message>
