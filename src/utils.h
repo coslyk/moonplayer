@@ -31,6 +31,9 @@ public:
     // Get environment variable
     Q_INVOKABLE static QString environmentVariable(const QString& env);
 
+    // Get mouse double-click interval in milliseconds
+    Q_INVOKABLE static int mouseDoubleClickInterval(void);
+
     // Paths
     Q_INVOKABLE static QUrl homeLocation(void);
     Q_INVOKABLE static QUrl movieLocation(void);

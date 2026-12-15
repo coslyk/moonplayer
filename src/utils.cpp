@@ -15,12 +15,19 @@
  */
 
 #include "utils.h"
+#include <QGuiApplication>
 #include <QStandardPaths>
+#include <QStyleHints>
 
 
 QString Utils::environmentVariable(const QString& env)
 {
     return QString::fromUtf8(qgetenv(env.toUtf8().constData()));
+}
+
+int Utils::mouseDoubleClickInterval(void)
+{
+    return QGuiApplication::styleHints()->mouseDoubleClickInterval();
 }
 
 

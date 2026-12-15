@@ -38,6 +38,13 @@ Window
     property bool isMaterialUI: Utils.environmentVariable("QT_QUICK_CONTROLS_STYLE") == "Material"
     flags: Qt.Window | (isMaterialUI ? Qt.FramelessWindowHint : 0)
 
+    function togglePlayPause() {
+        if (mpv.state == MpvObject.VIDEO_PLAYING)
+            mpv.pause();
+        else
+            mpv.play();
+    }
+
     // Background color
     color: SkinColor.windowBackground
     Material.theme: SkinColor.darkMode ? Material.Dark : Material.Light
@@ -81,6 +88,7 @@ Window
         sidebar: sidebar
         titlebar: titlebar
         window: window
+        onPlayPauseRequested: togglePlayPause()
     }
 
     // Update plugins dialog
@@ -292,7 +300,7 @@ Window
             isPlaying: mpv.state == MpvObject.VIDEO_PLAYING || mpv.state == MpvObject.TV_PLAYING
             time: mpv.time
             duration: mpv.duration
-            onPlayPauseButtonClicked: mpv.state == MpvObject.VIDEO_PLAYING ? mpv.pause() : mpv.play()
+            onPlayPauseButtonClicked: togglePlayPause()
             onStopButtonClicked: mpv.stop()
             onSettingsButtonClicked: sidebar.openSettings()
             onSidebarButtonClicked: sidebar.openPlaylist()
@@ -329,7 +337,7 @@ Window
     
     Shortcut {
         sequence: "Space"
-        onActivated: mpv.state == MpvObject.VIDEO_PLAYING ? mpv.pause() : mpv.play()
+        onActivated: togglePlayPause()
     }
 
     Shortcut {
