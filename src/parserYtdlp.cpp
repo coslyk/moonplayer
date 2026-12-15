@@ -66,6 +66,11 @@ void ParserYtdlp::runParser(const QUrl &url)
     {
         args << QStringLiteral("--proxy") << QStringLiteral("socks5://%1/").arg(proxy);
     }
+    const QString cookiesFromBrowser = settings.value(QStringLiteral("network/cookies_from_browser")).toString().trimmed();
+    if (!cookiesFromBrowser.isEmpty())
+    {
+        args << QStringLiteral("--cookies-from-browser") << cookiesFromBrowser;
+    }
     args << url.toString();
     m_process.start(userResourcesPath() + QStringLiteral("/yt-dlp"), args, QProcess::ReadOnly);
 }
