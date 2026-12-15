@@ -62,6 +62,7 @@ Item {
         property alias proxy_type: proxyModeComboBox.currentIndex
         property alias proxy: proxyInput.text
         property alias proxy_only_for_parsing: proxyParsingOnlyCheckBox.checked
+        property string cookies_from_browser: ""
         onProxyChanged: accessManager.setupProxy(proxy_type, proxy, proxy_only_for_parsing)
         onProxy_typeChanged: accessManager.setupProxy(proxy_type, proxy, proxy_only_for_parsing)
         onProxy_only_for_parsingChanged: accessManager.setupProxy(proxy_type, proxy, proxy_only_for_parsing)
@@ -235,6 +236,21 @@ Item {
                 id: proxyParsingOnlyCheckBox
                 text: qsTr("Use proxy only for parsing videos")
                 Layout.columnSpan: 2
+            }
+
+            // Cookies
+            SectionLabel { text: qsTr("Cookies"); Layout.topMargin: 20 }
+
+            Label { text: qsTr("Cookies from browser:"); Layout.columnSpan: 2 }
+            ComboBox {
+                id: cookiesFromBrowserComboBox
+                model: [ qsTr("Disabled"), "chrome", "chromium", "edge", "firefox", "brave", "opera", "vivaldi", "whale", "safari" ]
+                Layout.columnSpan: 2
+                currentIndex: {
+                    const index = model.indexOf(networkSettings.cookies_from_browser);
+                    return index >= 0 ? index : 0;
+                }
+                onActivated: networkSettings.cookies_from_browser = currentIndex === 0 ? "" : model[currentIndex]
             }
 
             // Downloader
