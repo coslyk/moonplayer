@@ -57,7 +57,7 @@ void ParserYtdlp::runParser(const QUrl &url)
     auto proxy = settings.value(QStringLiteral("network/proxy")).toString();
 
     QStringList args;
-    args << QStringLiteral("-j") << QStringLiteral("--user-agent") << QStringLiteral(DEFAULT_UA);
+    args << QStringLiteral("-j") << QStringLiteral("--no-update") << QStringLiteral("--user-agent") << QStringLiteral(DEFAULT_UA);
     if (!proxy.isEmpty() && proxyType == NetworkAccessManager::HTTP_PROXY)
     {
         args << QStringLiteral("--proxy") << proxy;
