@@ -91,9 +91,7 @@ private:
     QList<ReleaseAsset> m_assets;
     QList<ReleaseAsset> parseAssets(const QJsonObject& release) const;
     ReleaseAsset selectAsset(const Component& component) const;
-    QString versionFilePath(const QString& id) const;
-    static QString readVersionFile(const QString& path);
-    static bool writeVersionFile(const QString& path, const QString& tag);
+    static QString versionSettingsKey(const QString& id);
     bool installYtdlp(const QString& downloadedPath, QString* error);
 
     bool m_running;

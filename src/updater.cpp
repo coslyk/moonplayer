@@ -19,14 +19,13 @@
 #include "platform/paths.h"
 #include <QDir>
 #include <QFile>
-#include <QFileInfo>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonParseError>
 #include <QNetworkReply>
 #include <QNetworkRequest>
+#include <QSettings>
 #include <QStandardPaths>
-#include <QStringConverter>
 #include <QSysInfo>
 #include <qlogging.h>
 
@@ -204,7 +203,8 @@ void Updater::onReleaseInfo(QNetworkReply* reply)
 
     m_assets = parseAssets(release);
 
-    if (readVersionFile(versionFilePath(component.id)) == tag)
+    QSettings settings;
+    if (settings.value(versionSettingsKey(component.id)).toString() == tag)
     {
         setStatus(tr("%1 is up to date.").arg(component.id));
         setProgress((m_componentIndex + 1) * 100 / kComponentCount);
@@ -442,7 +442,9 @@ void Updater::installCurrent()
         return;
     }
 
-    if (!writeVersionFile(versionFilePath(component.id), m_latestTag))
+    QSettings settings;
+    settings.setValue(versionSettingsKey(component.id), m_latestTag);
+    if (settings.status() != QSettings::NoError)
         qWarning("Cannot save version info for %s", qUtf8Printable(component.id));
 
     m_anyUpdated = true;
@@ -515,60 +517,9 @@ void Updater::fail(const QString& error)
 }
 
 
-QString Updater::versionFilePath(const QString& id) const
+QString Updater::versionSettingsKey(const QString& id)
 {
-    return userResourcesPath() + QStringLiteral("/version-") + id + QStringLiteral(".txt");
-}
-
-
-QString Updater::readVersionFile(const QString& path)
-{
-    QFile file(path);
-    if (!file.open(QIODevice::ReadOnly))
-        return QString();
-
-    const QByteArray data = file.readAll();
-    file.close();
-
-    QString text;
-    if (data.size() >= 2 && static_cast<unsigned char>(data.at(0)) == 0xFF
-        && static_cast<unsigned char>(data.at(1)) == 0xFE)
-    {
-        QStringDecoder decoder(QStringConverter::Utf16LE);
-        text = decoder.decode(data.mid(2));
-    }
-    else if (data.size() >= 2 && static_cast<unsigned char>(data.at(0)) == 0xFE
-             && static_cast<unsigned char>(data.at(1)) == 0xFF)
-    {
-        QStringDecoder decoder(QStringConverter::Utf16BE);
-        text = decoder.decode(data.mid(2));
-    }
-    else if (data.size() >= 3 && static_cast<unsigned char>(data.at(0)) == 0xEF
-             && static_cast<unsigned char>(data.at(1)) == 0xBB
-             && static_cast<unsigned char>(data.at(2)) == 0xBF)
-    {
-        text = QString::fromUtf8(data.mid(3));
-    }
-    else
-    {
-        text = QString::fromUtf8(data);
-    }
-
-    return text.trimmed();
-}
-
-
-bool Updater::writeVersionFile(const QString& path, const QString& tag)
-{
-    QDir().mkpath(QFileInfo(path).absolutePath());
-    QFile file(path);
-    if (!file.open(QIODevice::WriteOnly | QIODevice::Truncate))
-        return false;
-
-    const QByteArray data = tag.toUtf8() + '\n';
-    const bool ok = file.write(data) == data.size();
-    file.close();
-    return ok;
+    return QStringLiteral("updater/%1_version").arg(id);
 }
 
 
