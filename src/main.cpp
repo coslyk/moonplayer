@@ -31,7 +31,6 @@
 #include "downloader.h"
 #include "platform/graphics.h"
 #include "platform/paths.h"
-#include "plugin.h"
 
 int main(int argc, char *argv[])
 {
@@ -114,8 +113,6 @@ int main(int argc, char *argv[])
     
     context->setContextProperty(QStringLiteral("accessManager"), NetworkAccessManager::instance());
     context->setContextProperty(QStringLiteral("downloaderModel"), QVariant::fromValue(downloader->model()));
-    context->setContextProperty(QStringLiteral("plugins"), QVariant::fromValue(Plugin::loadPlugins()));
-    
     // Update downloader model
     QObject::connect(downloader, &Downloader::modelUpdated, [context, downloader]() {
         context->setContextProperty(QStringLiteral("downloaderModel"), QVariant::fromValue(downloader->model()));

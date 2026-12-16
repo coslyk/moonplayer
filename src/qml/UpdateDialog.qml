@@ -29,7 +29,7 @@ Dialog {
 
     header: RowLayout {
         Label {
-            text: qsTr("Update plugins")
+            text: qsTr("Update yt-dlp")
             font.pointSize: 16
             font.bold: true
             Layout.fillWidth: true

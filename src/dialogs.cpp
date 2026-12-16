@@ -46,15 +46,3 @@ void Dialogs::selectionCallback(int index, bool checked)
 {
     m_selectionCb(index, checked);
 }
-
-// Text input dialog
-void Dialogs::textInputDialog(const QString &title, std::function<void(const QString &)> callback, const QString &defaultValue)
-{
-    m_textInputCb = std::move(callback);
-    emit textInputStarted(title, defaultValue);
-}
-
-void Dialogs::textInputCallback(const QString& text)
-{
-    m_textInputCb(text);
-}

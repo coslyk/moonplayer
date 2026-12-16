@@ -28,7 +28,7 @@
 class QFile;
 class QNetworkReply;
 
-// Update yt-dlp and the plugin bundle
+// Update yt-dlp
 class Updater : public QObject
 {
     Q_OBJECT
@@ -95,7 +95,6 @@ private:
     static QString readVersionFile(const QString& path);
     static bool writeVersionFile(const QString& path, const QString& tag);
     bool installYtdlp(const QString& downloadedPath, QString* error);
-    bool installPlugins(const QString& archivePath, QString* error);
 
     bool m_running;
     bool m_indeterminate;

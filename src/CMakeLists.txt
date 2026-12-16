@@ -1,7 +1,4 @@
 
-# Include Qt Gui private headers
-include_directories(${Qt6Gui_PRIVATE_INCLUDE_DIRS})
-
 # Include MPV
 include_directories(${MPV_INCLUDE_DIRS})
 
@@ -12,7 +9,6 @@ include_directories(${PROJECT_SOURCE_DIR}/3rdparty/danmaku2ass_cpp/include)
 set(SOURCE_FILES
     accessManager.cpp
     application.cpp
-    archiveExtractor.cpp
     clipboard.cpp
     danmakuLoader.cpp
     dialogs.cpp
@@ -21,13 +17,11 @@ set(SOURCE_FILES
     downloaderHlsItem.cpp
     downloaderItem.cpp
     fileDownloader.cpp
-    jsapiObject.cpp
     main.cpp
     mpvObject.cpp
     parserBase.cpp
     parserYtdlp.cpp
     playlistModel.cpp
-    plugin.cpp
     updater.cpp
     utils.cpp
     websiteSettings.cpp
@@ -60,7 +54,6 @@ set(QML_FILES
     qml/ControlBar.qml
     qml/CoverArea.qml
     qml/Downloader.qml
-    qml/Explorer.qml
     qml/ImageButton.qml
     qml/MessageDialog.qml
     qml/OpenUrlDialog.qml
@@ -70,7 +63,6 @@ set(QML_FILES
     qml/ShortcutsDialog.qml
     qml/Sidebar.qml
     qml/SubtitlesAndDanmaku.qml
-    qml/TextInputDialog.qml
     qml/UpdateDialog.qml
     qml/VideoOptions.qml
     qml_singletons/SkinColor.qml
@@ -118,10 +110,6 @@ qt_add_qml_module(${PROJECT_NAME}
     QML_FILES
         ${QML_FILES}
     RESOURCES
-        images/net_grey.png
-        images/net_grey_on.png
-        images/net_lightgrey.png
-        images/net_lightgrey_on.png
         images/pause_grey.png
         images/pause_grey_on.png
         images/pause_lightgrey.png
@@ -151,8 +139,6 @@ qt_add_qml_module(${PROJECT_NAME}
 # Link
 target_link_libraries(${PROJECT_NAME} PRIVATE
     Qt6::Core
-    Qt6::CorePrivate
-    Qt6::GuiPrivate
     Qt6::Qml
     Qt6::Quick
     Qt6::Gui

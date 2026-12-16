@@ -106,47 +106,6 @@
     </message>
 </context>
 <context>
-    <name>Explorer</name>
-    <message>
-        <location filename="../qml/Explorer.qml" line="47"/>
-        <source>Explorer</source>
-        <translation type="unfinished">探索</translation>
-    </message>
-    <message>
-        <location filename="../qml/Explorer.qml" line="69"/>
-        <source>Search</source>
-        <translation type="unfinished">搜索</translation>
-    </message>
-    <message>
-        <location filename="../qml/Explorer.qml" line="119"/>
-        <source>Back</source>
-        <translation type="unfinished">返回</translation>
-    </message>
-    <message>
-        <location filename="../qml/Explorer.qml" line="139"/>
-        <source>&lt;p&gt;No plugins found.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;moonplayer:plugin&quot;&gt;Download plugins&lt;/a&gt;&lt;/p&gt;</source>
-        <translation type="unfinished">&lt;p&gt;未找到插件。&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;moonplayer:plugin&quot;&gt;下载插件&lt;/a&gt;&lt;/p&gt;</translation>
-    </message>
-</context>
-<context>
-    <name>JSAPIObject</name>
-    <message>
-        <location filename="../jsapiObject.cpp" line="61"/>
-        <source>Error</source>
-        <translation type="unfinished">错误</translation>
-    </message>
-    <message>
-        <location filename="../jsapiObject.cpp" line="86"/>
-        <source>Information</source>
-        <translation type="unfinished">提示</translation>
-    </message>
-    <message>
-        <location filename="../jsapiObject.cpp" line="92"/>
-        <source>Warning</source>
-        <translation type="unfinished">警告</translation>
-    </message>
-</context>
-<context>
     <name>MpvObject</name>
     <message>
         <location filename="../mpvObject.cpp" line="582"/>
@@ -189,11 +148,11 @@
         <source>Parse failed!
 URL: %1
 
-Please try updating plugins.</source>
+Please try updating yt-dlp.</source>
         <translation type="unfinished">解析失败！
 URL: %1
 
-请尝试更新插件。</translation>
+请尝试更新 yt-dlp。</translation>
     </message>
     <message>
         <location filename="../parserBase.cpp" line="140"/>
@@ -519,21 +478,16 @@ URL: %1
     </message>
     <message>
         <location filename="../qml/ShortcutsDialog.qml" line="59"/>
-        <source>Open Explorer</source>
-        <translation type="unfinished">打开探索页面</translation>
-    </message>
-    <message>
-        <location filename="../qml/ShortcutsDialog.qml" line="61"/>
         <source>Open files</source>
         <translation type="unfinished">打开文件</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsDialog.qml" line="63"/>
+        <location filename="../qml/ShortcutsDialog.qml" line="61"/>
         <source>Open settings</source>
         <translation type="unfinished">打开设置</translation>
     </message>
     <message>
-        <location filename="../qml/ShortcutsDialog.qml" line="65"/>
+        <location filename="../qml/ShortcutsDialog.qml" line="63"/>
         <source>Paste and open URL</source>
         <translation type="unfinished">粘贴并打开URL</translation>
     </message>
@@ -616,83 +570,72 @@ URL: %1
     <name>UpdateDialog</name>
     <message>
         <location filename="../qml/UpdateDialog.qml" line="32"/>
-        <source>Update plugins</source>
-        <translation type="unfinished">更新插件</translation>
+        <source>Update yt-dlp</source>
+        <translation type="unfinished">更新 yt-dlp</translation>
     </message>
 </context>
 <context>
     <name>Updater</name>
     <message>
-        <location filename="../updater.cpp" line="144"/>
+        <location filename="../updater.cpp" line="142"/>
         <source>Checking %1 for updates…</source>
         <translation type="unfinished">正在检查 %1 更新…</translation>
     </message>
     <message>
-        <location filename="../updater.cpp" line="187"/>
-        <location filename="../updater.cpp" line="195"/>
-        <location filename="../updater.cpp" line="203"/>
+        <location filename="../updater.cpp" line="185"/>
+        <location filename="../updater.cpp" line="193"/>
+        <location filename="../updater.cpp" line="201"/>
         <source>Cannot get the latest version of %1.</source>
         <translation type="unfinished">无法获取 %1 的最新版本。</translation>
     </message>
     <message>
-        <location filename="../updater.cpp" line="211"/>
+        <location filename="../updater.cpp" line="209"/>
+        <location filename="../updater.cpp" line="482"/>
         <source>%1 is up to date.</source>
         <translation type="unfinished">%1 已是最新版本。</translation>
     </message>
     <message>
-        <location filename="../updater.cpp" line="220"/>
+        <location filename="../updater.cpp" line="218"/>
         <source>No download available for this platform.</source>
         <translation type="unfinished">当前平台没有可用的下载。</translation>
     </message>
     <message>
-        <location filename="../updater.cpp" line="324"/>
-        <location filename="../updater.cpp" line="397"/>
-        <location filename="../updater.cpp" line="436"/>
+        <location filename="../updater.cpp" line="312"/>
+        <location filename="../updater.cpp" line="385"/>
+        <location filename="../updater.cpp" line="424"/>
         <source>Cannot write %1.</source>
         <translation type="unfinished">无法写入 %1。</translation>
     </message>
     <message>
-        <location filename="../updater.cpp" line="363"/>
+        <location filename="../updater.cpp" line="351"/>
         <source>Downloading %1… %2%</source>
         <translation type="unfinished">正在下载 %1… %2%</translation>
     </message>
     <message>
-        <location filename="../updater.cpp" line="408"/>
-        <location filename="../updater.cpp" line="430"/>
+        <location filename="../updater.cpp" line="396"/>
+        <location filename="../updater.cpp" line="418"/>
         <source>Network error: %1</source>
         <translation type="unfinished">网络错误：%1</translation>
     </message>
     <message>
-        <location filename="../updater.cpp" line="408"/>
+        <location filename="../updater.cpp" line="396"/>
         <source>Too many redirects.</source>
         <translation type="unfinished">重定向次数过多。</translation>
     </message>
     <message>
-        <location filename="../updater.cpp" line="448"/>
+        <location filename="../updater.cpp" line="436"/>
         <source>Installing %1…</source>
         <translation type="unfinished">正在安装 %1…</translation>
     </message>
     <message>
-        <location filename="../updater.cpp" line="459"/>
+        <location filename="../updater.cpp" line="441"/>
         <source>Failed to install %1: %2</source>
         <translation type="unfinished">安装 %1 失败：%2</translation>
     </message>
     <message>
-        <location filename="../updater.cpp" line="507"/>
-        <source>Finished. You need to restart MoonPlayer to load the new plugins.</source>
-        <translation type="unfinished">更新完成。需要重启 MoonPlayer 才能加载新插件。</translation>
-    </message>
-    <message>
-        <location filename="../updater.cpp" line="508"/>
-        <source>All components are up to date.</source>
-        <translation type="unfinished">所有组件均为最新版本。</translation>
-    </message>
-</context>
-<context>
-    <name>Utils</name>
-    <message>
-        <source>Update plugins</source>
-        <translation type="obsolete">更新插件</translation>
+        <location filename="../updater.cpp" line="481"/>
+        <source>Update completed.</source>
+        <translation type="unfinished">更新完成。</translation>
     </message>
 </context>
 <context>
@@ -776,67 +719,62 @@ URL: %1
 <context>
     <name>main</name>
     <message>
-        <location filename="../qml/main.qml" line="208"/>
+        <location filename="../qml/main.qml" line="199"/>
         <source>Open files</source>
         <translation type="unfinished">打开文件</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="180"/>
+        <location filename="../qml/main.qml" line="171"/>
         <source>Please choose a file</source>
         <translation type="unfinished">请选择文件</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="209"/>
+        <location filename="../qml/main.qml" line="200"/>
         <source>Open URL</source>
         <translation type="unfinished">打开URL</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="213"/>
-        <source>Explorer</source>
-        <translation type="unfinished">探索</translation>
-    </message>
-    <message>
-        <location filename="../qml/main.qml" line="216"/>
+        <location filename="../qml/main.qml" line="206"/>
         <source>Video options</source>
         <translation type="unfinished">视频选项</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="217"/>
+        <location filename="../qml/main.qml" line="207"/>
         <source>Subtitle and danmaku</source>
         <translation type="unfinished">字幕和弹幕</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="211"/>
+        <location filename="../qml/main.qml" line="202"/>
         <source>Screenshot</source>
         <translation type="unfinished">截图</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="214"/>
+        <location filename="../qml/main.qml" line="204"/>
         <source>Downloader</source>
         <translation type="unfinished">下载管理</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="218"/>
+        <location filename="../qml/main.qml" line="208"/>
         <source>Settings</source>
         <translation type="unfinished">设置</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="220"/>
-        <source>Update plugins</source>
-        <translation type="unfinished">更新插件</translation>
+        <location filename="../qml/main.qml" line="210"/>
+        <source>Update yt-dlp</source>
+        <translation type="unfinished">更新 yt-dlp</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="221"/>
+        <location filename="../qml/main.qml" line="211"/>
         <source>Shortcuts</source>
         <translation type="unfinished">快捷键</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="222"/>
+        <location filename="../qml/main.qml" line="212"/>
         <source>Browser Ext.</source>
         <translation type="unfinished">浏览器扩展</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="223"/>
+        <location filename="../qml/main.qml" line="213"/>
         <source>Homepage</source>
         <translation type="unfinished">主页</translation>
     </message>

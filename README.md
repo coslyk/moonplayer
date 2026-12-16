@@ -65,10 +65,7 @@ For building:
     - cmake
     - cmake
     - qt6-base-dev
-    - qt6-base-private-dev
-    - zlib1g-dev
     - qt6-declarative-dev
-    - qt6-declarative-private-dev
     - qt6-tools-dev
     - libmpv-dev
     - libcurl4-openssl-dev
@@ -97,8 +94,6 @@ cmake ..
 make
 sudo make install
 ```
-
-**Note:** MoonPlayer uses Qt's private API, so you may need to re-compile MoonPlayer after Qt is upgraded.
 
 ## Technology stack
 

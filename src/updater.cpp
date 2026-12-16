@@ -16,7 +16,6 @@
 
 #include "updater.h"
 #include "accessManager.h"
-#include "archiveExtractor.h"
 #include "platform/paths.h"
 #include <QDir>
 #include <QFile>
@@ -34,7 +33,7 @@
 namespace
 {
 
-const int kComponentCount = 2;
+const int kComponentCount = 1;
 const int kMaxRedirects = 5;
 const int kTransferTimeoutMs = 60000;
 
@@ -93,8 +92,7 @@ Updater::Updater(QObject* parent) :
     m_downloadWriteError(false),
     m_anyUpdated(false)
 {
-    m_components << Component{QStringLiteral("yt-dlp"), QStringLiteral("yt-dlp/yt-dlp")}
-                 << Component{QStringLiteral("plugins"), QStringLiteral("coslyk/moonplayer-plugins")};
+    m_components << Component{QStringLiteral("yt-dlp"), QStringLiteral("yt-dlp/yt-dlp")};
 }
 
 
@@ -247,16 +245,6 @@ QList<Updater::ReleaseAsset> Updater::parseAssets(const QJsonObject& release) co
 
 Updater::ReleaseAsset Updater::selectAsset(const Component& component) const
 {
-    if (component.id == QStringLiteral("plugins"))
-    {
-        for (const ReleaseAsset& asset : m_assets)
-        {
-            if (asset.name == QStringLiteral("plugins.zip"))
-                return asset;
-        }
-        return ReleaseAsset();
-    }
-
     const QString arch = QSysInfo::currentCpuArchitecture();
 
     if (component.id == QStringLiteral("yt-dlp"))
@@ -448,13 +436,7 @@ void Updater::installCurrent()
     setStatus(tr("Installing %1…").arg(component.id));
 
     QString error;
-    bool ok = false;
-    if (component.id == QStringLiteral("yt-dlp"))
-        ok = installYtdlp(m_downloadPath, &error);
-    else
-        ok = installPlugins(m_downloadPath, &error);
-
-    if (!ok)
+    if (!installYtdlp(m_downloadPath, &error))
     {
         fail(tr("Failed to install %1: %2").arg(component.id, error));
         return;
@@ -491,21 +473,13 @@ bool Updater::installYtdlp(const QString& downloadedPath, QString* error)
 }
 
 
-bool Updater::installPlugins(const QString& archivePath, QString* error)
-{
-    return ArchiveExtractor::extractZip(archivePath,
-                                        userResourcesPath() + QStringLiteral("/plugins"),
-                                        error);
-}
-
-
 void Updater::finishSuccess()
 {
     setIndeterminate(false);
     setProgress(100);
     setStatus(m_anyUpdated
-                  ? tr("Finished. You need to restart MoonPlayer to load the new plugins.")
-                  : tr("All components are up to date."));
+                  ? tr("Update completed.")
+                  : tr("%1 is up to date.").arg(m_components[0].id));
 
     m_running = false;
     emit runningChanged();

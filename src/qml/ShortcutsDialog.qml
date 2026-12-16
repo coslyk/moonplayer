@@ -55,8 +55,6 @@ Dialog {
         Label { text: qsTr("Open URL") }
         Label { text: "V" }
         Label { text: qsTr("Open video options") }
-        Label { text: "W" }
-        Label { text: qsTr("Open Explorer") }
         Label { text: "Ctrl+O" }
         Label { text: qsTr("Open files") }
         Label { text: "Ctrl+," }

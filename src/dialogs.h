@@ -46,19 +46,13 @@ public:
         const QString& checkboxText);
     Q_INVOKABLE void selectionCallback(int index, bool checked);
 
-    // Text input dialog
-    void textInputDialog(const QString& title, std::function<void(const QString&)> callback, const QString& defaultValue);
-    Q_INVOKABLE void textInputCallback(const QString& text);
-
 signals:
     void messageStarted(const QString& title, const QString& message);
     void openUrlStarted(const QUrl& url);
     void selectionStarted(const QString& title, const QStringList& items, const QString& checkboxText);
-    void textInputStarted(const QString& title, const QString& defaultValue);
 
 private:
     std::function<void(int, bool)> m_selectionCb;
-    std::function<void(const QString&)> m_textInputCb;
 
     static Dialogs* s_instance;
 };

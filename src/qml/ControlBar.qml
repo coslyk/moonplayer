@@ -34,7 +34,6 @@ Control {
     signal settingsButtonClicked()
     signal volumeButtonClicked()
     signal sidebarButtonClicked()
-    signal explorerButtonClicked()
     signal seekRequested(int time)
 
     property bool isPlaying: false
@@ -107,11 +106,6 @@ Control {
         Label {
             id: durationText
             text: toHHMMSS(duration)
-        }
-
-        BarButton {
-            iconName: "net"
-            onClicked: explorerButtonClicked()
         }
 
         BarButton {

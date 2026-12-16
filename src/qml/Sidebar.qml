@@ -34,16 +34,14 @@ Control {
 
     function openPlaylist() { openPage(0); }
     function openSettings() { openPage(1); }
-    function openExplorer() { openPage(2); }
-    function openVideoOptions() { openPage(3); }
-    function openSubtitles() { openPage(4); }
-    function openDownloader() { openPage(5); }
+    function openVideoOptions() { openPage(2); }
+    function openSubtitles() { openPage(3); }
+    function openDownloader() { openPage(4); }
 
     // Width
     property var widths: [
         250,  // Playlist
         320,  // Settings
-        320,  // Explorer
         300,  // Video options
         320,  // Subtitles and danmaku
         300,  // Downloader
@@ -70,9 +68,6 @@ Control {
 
         // Settings
         Settings {}
-
-        // Explorer
-        Explorer {}
 
         // Video Options
         VideoOptions {

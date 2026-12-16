@@ -91,7 +91,7 @@ Window
         onPlayPauseRequested: togglePlayPause()
     }
 
-    // Update plugins dialog
+    // Update yt-dlp dialog
     UpdateDialog {
         id: updateDialog
 
@@ -131,15 +131,6 @@ Window
         onAccepted: Dialogs.selectionCallback(currentIndex, checked)
     }
 
-    // Text input dialog
-    TextInputDialog {
-        id: textInputDialog
-
-        // Center in parent
-        x: (parent.width - width) / 2;
-        y: (parent.height - height) / 2;
-    }
-    
     // Volume
     Popup {
         id: volumePopup
@@ -210,14 +201,13 @@ Window
         MenuSeparator { padding: 0 }
         Action { text: qsTr("Screenshot"); onTriggered: mpv.screenshot() }
         MenuSeparator { padding: 0 }
-        Action { text: qsTr("Explorer"); onTriggered: sidebar.openExplorer() }
         Action { text: qsTr("Downloader"); onTriggered: sidebar.openDownloader() }
         MenuSeparator { padding: 0 }
         Action { text: qsTr("Video options"); onTriggered: sidebar.openVideoOptions() }
         Action { text: qsTr("Subtitle and danmaku"); onTriggered: sidebar.openSubtitles() }
         Action { text: qsTr("Settings"); onTriggered: sidebar.openSettings() }
         MenuSeparator { padding: 0 }
-        Action { text: qsTr("Update plugins"); onTriggered: Updater.start() }
+        Action { text: qsTr("Update yt-dlp"); onTriggered: Updater.start() }
         Action { text: qsTr("Shortcuts"); onTriggered: shortcutsDialog.visible = true }
         Action { text: qsTr("Browser Ext."); onTriggered: Qt.openUrlExternally("https://coslyk.github.io/moonplayer.html#browser_extension") }
         Action { text: qsTr("Homepage"); onTriggered: Qt.openUrlExternally("https://coslyk.github.io/moonplayer.html") }
@@ -304,7 +294,6 @@ Window
             onStopButtonClicked: mpv.stop()
             onSettingsButtonClicked: sidebar.openSettings()
             onSidebarButtonClicked: sidebar.openPlaylist()
-            onExplorerButtonClicked: sidebar.openExplorer()
             onSeekRequested: mpv.seek(time);
             onVolumeButtonClicked: {
                 volumePopup.x = mpv.mapFromItem(volumeButton, 0, 0).x;
@@ -380,11 +369,6 @@ Window
         onActivated: sidebar.openVideoOptions()
     }
 
-    Shortcut {
-        sequence: "W"
-        onActivated: sidebar.openExplorer()
-    }
-    
     Shortcut {
         sequence: "Ctrl+O"
         onActivated: fileDialog.open()
