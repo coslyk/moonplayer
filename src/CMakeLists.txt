@@ -1,4 +1,7 @@
 
+# Include Qt Gui private headers
+include_directories(${Qt6Gui_PRIVATE_INCLUDE_DIRS})
+
 # Include MPV
 include_directories(${MPV_INCLUDE_DIRS})
 
@@ -139,6 +142,7 @@ qt_add_qml_module(${PROJECT_NAME}
 # Link
 target_link_libraries(${PROJECT_NAME} PRIVATE
     Qt6::Core
+    Qt6::GuiPrivate
     Qt6::Qml
     Qt6::Quick
     Qt6::Gui
