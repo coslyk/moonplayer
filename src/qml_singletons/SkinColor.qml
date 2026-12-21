@@ -25,9 +25,24 @@ QtObject {
     // theme from settings, 0 == Classic, 1 == Material, 2 == Win10
     property int theme: 1
 
+    // Color scheme setting, matches Qt::ColorScheme:
+    // 0 == Follow system, 1 == Light, 2 == Dark
+    property int colorScheme: 2
+
+    // Effective platform color scheme reported by QStyleHints:
+    // 0 == Unknown, 1 == Light, 2 == Dark
+    property int platformColorScheme: 0
+
+    // System dark mode: prefer platform value, fall back to palette if unknown
+    readonly property bool systemDark: platformColorScheme === 2 ? true
+                                       : platformColorScheme === 1 ? false
+                                       : (sysPalette.window.hsvValue < 0.3)
+
     // Dark mode, classic theme must follow system's settings
-    property bool darkModeSet: true
-    property bool darkMode: theme === 0 ? (sysPalette.window.hsvValue < 0.3) : darkModeSet
+    readonly property bool darkMode: theme === 0 ? systemDark
+                                     : colorScheme === 2 ? true
+                                     : colorScheme === 1 ? false
+                                     : systemDark
 
     // Colors for titlebar
     property color titlebar: darkMode ? "#E6404040" : "#d8e0e0e0"

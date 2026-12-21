@@ -31,6 +31,7 @@
 #include "downloader.h"
 #include "platform/graphics.h"
 #include "platform/paths.h"
+#include "utils.h"
 
 int main(int argc, char *argv[])
 {
@@ -90,7 +91,8 @@ int main(int argc, char *argv[])
     engine.addImportPath(QStringLiteral("qrc:/"));
 
     // Set UI style
-    switch (QSettings().value(QStringLiteral("player/theme"), 1).toInt())
+    const int theme = QSettings().value(QStringLiteral("player/theme"), 1).toInt();
+    switch (theme)
     {
         case 0:  // Classic
         break;
@@ -104,6 +106,12 @@ int main(int argc, char *argv[])
         qputenv("QT_QUICK_CONTROLS_STYLE", QByteArrayLiteral("Universal"));
         break;
     }
+
+    // Apply color scheme to the platform (native title bar and palette).
+    // Classic theme always follows the system's color scheme.
+    Utils::setColorScheme(theme == 0
+        ? 0
+        : QSettings().value(QStringLiteral("player/color_scheme"), 2).toInt());
 
     QQmlContext* context = engine.rootContext();
     Downloader* downloader = Downloader::instance();

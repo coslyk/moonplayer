@@ -20,6 +20,38 @@
 #include <QStyleHints>
 
 
+Utils::Utils(QObject *parent) : QObject(parent)
+{
+#if QT_VERSION >= QT_VERSION_CHECK(6, 5, 0)
+    connect(QGuiApplication::styleHints(), &QStyleHints::colorSchemeChanged,
+            this, &Utils::colorSchemeChanged);
+#endif
+}
+
+int Utils::colorScheme() const
+{
+#if QT_VERSION >= QT_VERSION_CHECK(6, 5, 0)
+    return static_cast<int>(QGuiApplication::styleHints()->colorScheme());
+#else
+    return 0;
+#endif
+}
+
+void Utils::setColorScheme(int scheme)
+{
+#if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
+    Qt::ColorScheme colorScheme = Qt::ColorScheme::Unknown;
+    if (scheme == 1)
+        colorScheme = Qt::ColorScheme::Light;
+    else if (scheme == 2)
+        colorScheme = Qt::ColorScheme::Dark;
+    QGuiApplication::styleHints()->setColorScheme(colorScheme);
+#else
+    Q_UNUSED(scheme)
+#endif
+}
+
+
 QString Utils::environmentVariable(const QString& env)
 {
     return QString::fromUtf8(qgetenv(env.toUtf8().constData()));

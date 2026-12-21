@@ -22,12 +22,14 @@ import QtQuick.Layouts
 import com.github.coslyk.moonplayer
 
 Item {
+    id: settingsRoot
+    property bool initialized: false
 
     // Player settings
     QSettings.Settings {
         id: playerSettings
         category: "player"
-        property alias dark_mode: darkCheckBox.checked
+        property alias color_scheme: darkModeComboBox.currentIndex
         property alias theme: themeComboBox.currentIndex
         property alias url_open_mode: openUrlComboBox.currentIndex
         property alias autoplay: autoplayCheckBox.checked
@@ -76,10 +78,19 @@ Item {
         property alias max_threads: maxThreadsSpinBox.value
     }
 
+    Connections {
+        target: Utils
+        function onColorSchemeChanged() {
+            SkinColor.platformColorScheme = Utils.colorScheme;
+        }
+    }
+
     // Apply skin settings at init
     Component.onCompleted: {
         SkinColor.theme = playerSettings.theme;
-        SkinColor.darkModeSet = playerSettings.dark_mode;
+        SkinColor.colorScheme = playerSettings.color_scheme;
+        SkinColor.platformColorScheme = Utils.colorScheme;
+        settingsRoot.initialized = true;
     }
 
     // Headers of setting sections
@@ -107,13 +118,18 @@ Item {
                 currentIndex: 1
             }
 
-            CheckBox {
-                id: darkCheckBox
-                text: qsTr("Dark mode")
-                checked: true
+            Label { text: qsTr("Dark mode") + ":" }
+            ComboBox {
+                id: darkModeComboBox
+                model: [ qsTr("Follow system"), qsTr("Light"), qsTr("Dark") ]
+                currentIndex: 2
                 enabled: themeComboBox.currentIndex !== 0
-                Layout.columnSpan: 2
-                onToggled: SkinColor.darkModeSet = checked
+                onCurrentIndexChanged: {
+                    if (settingsRoot.initialized) {
+                        SkinColor.colorScheme = currentIndex;
+                        Utils.setColorScheme(currentIndex);
+                    }
+                }
             }
             
             Label { text: qsTr("(*): Restart needed"); Layout.columnSpan: 2 }

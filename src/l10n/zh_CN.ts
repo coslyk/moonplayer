@@ -227,189 +227,204 @@ URL: %1
 <context>
     <name>Settings</name>
     <message>
-        <location filename="../qml/Settings.qml" line="124"/>
+        <location filename="../qml/Settings.qml" line="140"/>
         <source>Open URL:</source>
         <translation type="unfinished">打开URL：</translation>
     </message>
     <message>
-        <location filename="../qml/Settings.qml" line="145"/>
+        <location filename="../qml/Settings.qml" line="161"/>
         <source>Video</source>
         <translation type="unfinished">视频</translation>
     </message>
     <message>
-        <location filename="../qml/Settings.qml" line="156"/>
+        <location filename="../qml/Settings.qml" line="172"/>
         <source>Danmaku</source>
         <translation type="unfinished">弹幕</translation>
     </message>
     <message>
-        <location filename="../qml/Settings.qml" line="257"/>
+        <location filename="../qml/Settings.qml" line="273"/>
         <source>Downloader</source>
         <translation type="unfinished">下载管理</translation>
     </message>
     <message>
-        <location filename="../qml/Settings.qml" line="127"/>
+        <location filename="../qml/Settings.qml" line="143"/>
         <source>Question</source>
         <translation type="unfinished">询问</translation>
     </message>
     <message>
-        <location filename="../qml/Settings.qml" line="122"/>
-        <location filename="../qml/Settings.qml" line="127"/>
+        <location filename="../qml/Settings.qml" line="138"/>
+        <location filename="../qml/Settings.qml" line="143"/>
         <source>Play</source>
         <translation type="unfinished">播放</translation>
     </message>
     <message>
-        <location filename="../qml/Settings.qml" line="101"/>
+        <location filename="../qml/Settings.qml" line="112"/>
         <source>Interface</source>
         <translation type="unfinished">界面</translation>
     </message>
     <message>
-        <location filename="../qml/Settings.qml" line="103"/>
+        <location filename="../qml/Settings.qml" line="114"/>
         <source>Theme</source>
         <translation type="unfinished">主题</translation>
     </message>
     <message>
-        <location filename="../qml/Settings.qml" line="112"/>
+        <location filename="../qml/Settings.qml" line="121"/>
         <source>Dark mode</source>
         <translation type="unfinished">深色模式</translation>
     </message>
     <message>
-        <location filename="../qml/Settings.qml" line="127"/>
+        <location filename="../qml/Settings.qml" line="124"/>
+        <source>Follow system</source>
+        <translation type="unfinished">跟随系统</translation>
+    </message>
+    <message>
+        <location filename="../qml/Settings.qml" line="124"/>
+        <source>Light</source>
+        <translation type="unfinished">浅色</translation>
+    </message>
+    <message>
+        <location filename="../qml/Settings.qml" line="124"/>
+        <source>Dark</source>
+        <translation type="unfinished">深色</translation>
+    </message>
+    <message>
+        <location filename="../qml/Settings.qml" line="143"/>
         <source>Download</source>
         <translation type="unfinished">下载</translation>
     </message>
     <message>
-        <location filename="../qml/Settings.qml" line="132"/>
+        <location filename="../qml/Settings.qml" line="148"/>
         <source>Play videos after being added to playlist</source>
         <translation type="unfinished">添加视频至播放列表后立即播放</translation>
     </message>
     <message>
-        <location filename="../qml/Settings.qml" line="139"/>
+        <location filename="../qml/Settings.qml" line="155"/>
         <source>Prevent the screen from turning off while playing</source>
         <translation type="unfinished">播放视频时阻止屏幕关闭</translation>
     </message>
     <message>
-        <location filename="../qml/Settings.qml" line="158"/>
+        <location filename="../qml/Settings.qml" line="174"/>
         <source>Font:</source>
         <translation type="unfinished">字体：</translation>
     </message>
     <message>
-        <location filename="../qml/Settings.qml" line="167"/>
+        <location filename="../qml/Settings.qml" line="183"/>
         <source>Please choose a font for Danmaku</source>
         <translation type="unfinished">选择弹幕字体</translation>
     </message>
     <message>
-        <location filename="../qml/Settings.qml" line="170"/>
+        <location filename="../qml/Settings.qml" line="186"/>
         <source>Alpha (%):</source>
         <translation type="unfinished">透明度 (%)：</translation>
     </message>
     <message>
-        <location filename="../qml/Settings.qml" line="173"/>
+        <location filename="../qml/Settings.qml" line="189"/>
         <source>Duration of scrolling comment:</source>
         <translation type="unfinished">滚动弹幕持续时间：</translation>
     </message>
     <message>
-        <location filename="../qml/Settings.qml" line="176"/>
+        <location filename="../qml/Settings.qml" line="192"/>
         <source>Duration of still comment:</source>
         <translation type="unfinished">静止弹幕持续时间：</translation>
     </message>
     <message>
-        <location filename="../qml/Settings.qml" line="179"/>
+        <location filename="../qml/Settings.qml" line="195"/>
         <source>Set to 0 to let MoonPlayer choose automatically.</source>
         <translation type="unfinished">设置为0让MoonPlayer自动选择。</translation>
     </message>
     <message>
-        <location filename="../qml/Settings.qml" line="186"/>
+        <location filename="../qml/Settings.qml" line="202"/>
         <source>Limit cache size (Restart needed)</source>
         <translation type="unfinished">限制缓存大小（需要重启）</translation>
     </message>
     <message>
-        <location filename="../qml/Settings.qml" line="213"/>
+        <location filename="../qml/Settings.qml" line="229"/>
         <source>Proxy mode:</source>
         <translation type="unfinished">代理模式：</translation>
     </message>
     <message>
-        <location filename="../qml/Settings.qml" line="220"/>
+        <location filename="../qml/Settings.qml" line="236"/>
         <source>Proxy:</source>
         <translation type="unfinished">代理：</translation>
     </message>
     <message>
-        <location filename="../qml/Settings.qml" line="237"/>
+        <location filename="../qml/Settings.qml" line="253"/>
         <source>Use proxy only for parsing videos</source>
         <translation type="unfinished">只在解析视频时使用代理</translation>
     </message>
     <message>
-        <location filename="../qml/Settings.qml" line="242"/>
+        <location filename="../qml/Settings.qml" line="258"/>
         <source>Cookies</source>
         <translation type="unfinished">Cookie</translation>
     </message>
     <message>
-        <location filename="../qml/Settings.qml" line="244"/>
+        <location filename="../qml/Settings.qml" line="260"/>
         <source>Cookies from browser:</source>
         <translation type="unfinished">从浏览器读取 Cookie：</translation>
     </message>
     <message>
-        <location filename="../qml/Settings.qml" line="247"/>
+        <location filename="../qml/Settings.qml" line="263"/>
         <source>Disabled</source>
         <translation type="unfinished">禁用</translation>
     </message>
     <message>
-        <location filename="../qml/Settings.qml" line="279"/>
+        <location filename="../qml/Settings.qml" line="295"/>
         <source>Website settings</source>
         <translation type="unfinished">网页选项</translation>
     </message>
     <message>
-        <location filename="../qml/Settings.qml" line="280"/>
+        <location filename="../qml/Settings.qml" line="296"/>
         <source>Quality choice:</source>
         <translation type="unfinished">视频质量：</translation>
     </message>
     <message>
-        <location filename="../qml/Settings.qml" line="288"/>
+        <location filename="../qml/Settings.qml" line="304"/>
         <source>Remove</source>
         <translation type="unfinished">删除</translation>
     </message>
     <message>
-        <location filename="../qml/Settings.qml" line="119"/>
-        <location filename="../qml/Settings.qml" line="153"/>
+        <location filename="../qml/Settings.qml" line="135"/>
+        <location filename="../qml/Settings.qml" line="169"/>
         <source>(*): Restart needed</source>
         <translation type="unfinished">(*): 需要重启</translation>
     </message>
     <message>
-        <location filename="../qml/Settings.qml" line="147"/>
+        <location filename="../qml/Settings.qml" line="163"/>
         <source>Decode</source>
         <translation type="unfinished">解码</translation>
     </message>
     <message>
-        <location filename="../qml/Settings.qml" line="182"/>
+        <location filename="../qml/Settings.qml" line="198"/>
         <source>Cache</source>
         <translation type="unfinished">缓存</translation>
     </message>
     <message>
-        <location filename="../qml/Settings.qml" line="190"/>
+        <location filename="../qml/Settings.qml" line="206"/>
         <source>Forward (MB):</source>
         <translation type="unfinished">向前 (MB):</translation>
     </message>
     <message>
-        <location filename="../qml/Settings.qml" line="200"/>
+        <location filename="../qml/Settings.qml" line="216"/>
         <source>Backward (MB):</source>
         <translation type="unfinished">向后 (MB):</translation>
     </message>
     <message>
-        <location filename="../qml/Settings.qml" line="211"/>
+        <location filename="../qml/Settings.qml" line="227"/>
         <source>Proxy</source>
         <translation type="unfinished">代理</translation>
     </message>
     <message>
-        <location filename="../qml/Settings.qml" line="230"/>
+        <location filename="../qml/Settings.qml" line="246"/>
         <source>Note: Socks5 is not supported by online videos.</source>
         <translation type="unfinished">注意：在线播放不支持Socks5。</translation>
     </message>
     <message>
-        <location filename="../qml/Settings.qml" line="259"/>
+        <location filename="../qml/Settings.qml" line="275"/>
         <source>Maximum number of threads:</source>
         <translation type="unfinished">最大线程数：</translation>
     </message>
     <message>
-        <location filename="../qml/Settings.qml" line="262"/>
+        <location filename="../qml/Settings.qml" line="278"/>
         <source>Save to:</source>
         <translation type="unfinished">保存至：</translation>
     </message>
@@ -577,20 +592,20 @@ URL: %1
 <context>
     <name>Updater</name>
     <message>
-        <location filename="../updater.cpp" line="142"/>
+        <location filename="../updater.cpp" line="141"/>
         <source>Checking %1 for updates…</source>
         <translation type="unfinished">正在检查 %1 更新…</translation>
     </message>
     <message>
-        <location filename="../updater.cpp" line="185"/>
-        <location filename="../updater.cpp" line="193"/>
-        <location filename="../updater.cpp" line="201"/>
+        <location filename="../updater.cpp" line="184"/>
+        <location filename="../updater.cpp" line="192"/>
+        <location filename="../updater.cpp" line="200"/>
         <source>Cannot get the latest version of %1.</source>
         <translation type="unfinished">无法获取 %1 的最新版本。</translation>
     </message>
     <message>
         <location filename="../updater.cpp" line="209"/>
-        <location filename="../updater.cpp" line="482"/>
+        <location filename="../updater.cpp" line="484"/>
         <source>%1 is up to date.</source>
         <translation type="unfinished">%1 已是最新版本。</translation>
     </message>
@@ -633,7 +648,7 @@ URL: %1
         <translation type="unfinished">安装 %1 失败：%2</translation>
     </message>
     <message>
-        <location filename="../updater.cpp" line="481"/>
+        <location filename="../updater.cpp" line="483"/>
         <source>Update completed.</source>
         <translation type="unfinished">更新完成。</translation>
     </message>

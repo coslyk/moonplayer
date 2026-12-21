@@ -26,8 +26,17 @@ class Utils : public QObject
     Q_OBJECT
     QML_ELEMENT
     QML_SINGLETON
-    
+    Q_PROPERTY(int colorScheme READ colorScheme NOTIFY colorSchemeChanged)
+
 public:
+    explicit Utils(QObject *parent = nullptr);
+
+    // Effective platform color scheme: 0 = unknown, 1 = light, 2 = dark
+    int colorScheme() const;
+
+    // Request an explicit color scheme: 0 = follow system, 1 = light, 2 = dark
+    Q_INVOKABLE static void setColorScheme(int scheme);
+
     // Get environment variable
     Q_INVOKABLE static QString environmentVariable(const QString& env);
 
@@ -40,6 +49,9 @@ public:
     Q_INVOKABLE static QUrl musicLocation(void);
     Q_INVOKABLE static QUrl desktopLocation(void);
     Q_INVOKABLE static QUrl downloadLocation(void);
+
+Q_SIGNALS:
+    void colorSchemeChanged();
 };
 
 #endif  // UTILS_H
