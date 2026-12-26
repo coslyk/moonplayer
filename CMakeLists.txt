@@ -42,7 +42,7 @@ fix_project_version()
 
 # Qt Gui private headers are used by platform/graphics_linux.cpp
 set(QT_FIND_PRIVATE_MODULES ON)
-find_package(Qt6 REQUIRED COMPONENTS Gui Qml Quick OpenGL Network LinguistTools)
+find_package(Qt6 6.8 REQUIRED COMPONENTS Gui Qml Quick OpenGL Network LinguistTools)
 if (UNIX AND NOT APPLE)
     find_package(Qt6 REQUIRED COMPONENTS DBus)
 endif()

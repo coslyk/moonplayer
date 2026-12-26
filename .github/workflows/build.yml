@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-2022, ubuntu-22.04]
+        os: [windows-2022, ubuntu-26.04]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -36,7 +36,7 @@ jobs:
             mingw-w64-ucrt-x86_64-openssl
 
       - name: Install Linux dependencies
-        if: matrix.os == 'ubuntu-22.04'
+        if: matrix.os == 'ubuntu-26.04'
         run: |-
           sudo apt-get update
           sudo apt-get install -y debhelper cmake qt6-base-dev qt6-base-private-dev qt6-declarative-dev qt6-tools-dev qt6-tools-dev-tools qt6-l10n-tools libgl-dev libmpv-dev libcurl4-openssl-dev libssl-dev
@@ -49,7 +49,7 @@ jobs:
           cmake --build build
 
       - name: Build Debian package
-        if: matrix.os == 'ubuntu-22.04'
+        if: matrix.os == 'ubuntu-26.04'
         run: dpkg-buildpackage -us -uc -b
 
       - name: Deploy on Windows
@@ -63,8 +63,8 @@ jobs:
         run: iscc scripts\win_installer.iss && move /Y scripts\Output\mysetup.exe MoonPlayer_win_x64.exe
 
       - name: Deploy on Linux
-        if: matrix.os == 'ubuntu-22.04'
-        run: sh scripts/deploy-ubuntu-22.04.sh
+        if: matrix.os == 'ubuntu-26.04'
+        run: sh scripts/deploy-ubuntu-26.04.sh
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
