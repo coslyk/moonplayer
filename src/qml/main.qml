@@ -294,7 +294,7 @@ Window
             onStopButtonClicked: mpv.stop()
             onSettingsButtonClicked: sidebar.openSettings()
             onSidebarButtonClicked: sidebar.openPlaylist()
-            onSeekRequested: mpv.seek(time);
+            onSeekRequested: (seekTime) => mpv.seek(seekTime)
             onVolumeButtonClicked: {
                 volumePopup.x = mpv.mapFromItem(volumeButton, 0, 0).x;
                 volumePopup.y = mpv.mapFromItem(volumeButton, 0, 0).y - volumePopup.height;

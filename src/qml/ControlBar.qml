@@ -34,7 +34,7 @@ Control {
     signal settingsButtonClicked()
     signal volumeButtonClicked()
     signal sidebarButtonClicked()
-    signal seekRequested(int time)
+    signal seekRequested(int seekTime)
 
     property bool isPlaying: false
     property int time: 0

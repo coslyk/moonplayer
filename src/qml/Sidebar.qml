@@ -41,7 +41,7 @@ Control {
     // Width
     property var widths: [
         250,  // Playlist
-        320,  // Settings
+        400,  // Settings
         300,  // Video options
         320,  // Subtitles and danmaku
         300,  // Downloader
