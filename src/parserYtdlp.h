@@ -18,6 +18,8 @@
 #define ParserYtdlp_H
 
 #include "parserBase.h"
+#include <QJsonArray>
+#include <QJsonObject>
 #include <QProcess>
 
 class ParserYtdlp : public ParserBase
@@ -36,6 +38,9 @@ private slots:
 
 private:
     QProcess m_process;
+    void collectEntries(const QJsonArray &entries, QJsonArray &videos) const;
+    void parsePlaylist(const QJsonObject &root);
+    void parseVideo(const QJsonObject &item, const QString &playlistTitle);
     void convertToStream(const QJsonObject &item, Stream &stream);
     
     static ParserYtdlp s_instance;

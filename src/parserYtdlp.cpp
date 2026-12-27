@@ -57,7 +57,8 @@ void ParserYtdlp::runParser(const QUrl &url)
     auto proxy = settings.value(QStringLiteral("network/proxy")).toString();
 
     QStringList args;
-    args << QStringLiteral("-j") << QStringLiteral("--no-update") << QStringLiteral("--user-agent") << QStringLiteral(DEFAULT_UA);
+    args << QStringLiteral("-J") << QStringLiteral("--no-update") << QStringLiteral("--no-playlist");
+    args << QStringLiteral("--user-agent") << QStringLiteral(DEFAULT_UA);
     if (!proxy.isEmpty() && proxyType == NetworkAccessManager::HTTP_PROXY)
     {
         args << QStringLiteral("--proxy") << proxy;
@@ -75,74 +76,157 @@ void ParserYtdlp::runParser(const QUrl &url)
     m_process.start(userResourcesPath() + QStringLiteral("/yt-dlp"), args, QProcess::ReadOnly);
 }
 
+static double audioScore(const QJsonObject &item)
+{
+    const double asr = item[QStringLiteral("asr")].toDouble();
+    if (asr > 0)
+        return asr;
+    const double abr = item[QStringLiteral("abr")].toDouble();
+    if (abr > 0)
+        return abr;
+    return item[QStringLiteral("tbr")].toDouble();
+}
+
 void ParserYtdlp::parseOutput()
 {
     QByteArray output = m_process.readAllStandardOutput();
 #ifdef Q_OS_WIN
-    output = QString::fromLocal8Bit(output).toUtf8();
+    output = QString::fromLocal8Bit(output).simplified().toUtf8();
 #endif
 
     QJsonParseError json_error;
     QJsonObject root = QJsonDocument::fromJson(output, &json_error).object();
-    if (json_error.error != QJsonParseError::NoError || !root.contains(QStringLiteral("formats")))
+    if (json_error.error != QJsonParseError::NoError)
     {
         showErrorDialog(QString::fromUtf8(m_process.readAllStandardError()));
         return;
     }
-    result.title = root[QStringLiteral("title")].toString();
+    if (root.contains(QStringLiteral("entries")) || root[QStringLiteral("_type")].toString() == QStringLiteral("playlist"))
+    {
+        parsePlaylist(root);
+    }
+    else if (root.contains(QStringLiteral("formats")))
+    {
+        parseVideo(root, QString());
+    }
+    else
+    {
+        showErrorDialog(QString::fromUtf8(m_process.readAllStandardError()));
+    }
+}
+
+void ParserYtdlp::collectEntries(const QJsonArray &entries, QJsonArray &videos) const
+{
+    for (const auto &entry : entries)
+    {
+        if (!entry.isObject())
+            continue;
+        const QJsonObject item = entry.toObject();
+        if (item[QStringLiteral("formats")].toArray().isEmpty())
+        {
+            collectEntries(item[QStringLiteral("entries")].toArray(), videos);
+        }
+        else
+        {
+            videos << item;
+        }
+    }
+}
+
+void ParserYtdlp::parsePlaylist(const QJsonObject &root)
+{
+    QJsonArray videos;
+    collectEntries(root[QStringLiteral("entries")].toArray(), videos);
+
+    if (videos.isEmpty())
+    {
+        showErrorDialog(tr("The playlist has no playable videos."));
+        return;
+    }
+
+    const QString playlistTitle = root[QStringLiteral("title")].toString();
+    if (videos.size() == 1)
+    {
+        parseVideo(videos.at(0).toObject(), playlistTitle);
+        return;
+    }
+
+    QStringList titles;
+    for (const auto &video : videos)
+    {
+        const QJsonObject item = video.toObject();
+        QString title = item[QStringLiteral("title")].toString();
+        if (title.isEmpty())
+            title = item[QStringLiteral("id")].toString();
+        titles << title;
+    }
+
+    Q_ASSERT(Dialogs::instance() != nullptr);
+    Dialogs::instance()->selectionDialog(playlistTitle, titles, [this, videos, playlistTitle](int index, bool) {
+        if (index >= 0 && index < static_cast<int>(videos.size()))
+            parseVideo(videos.at(index).toObject(), playlistTitle);
+    }, QString());
+}
+
+void ParserYtdlp::parseVideo(const QJsonObject &item, const QString &playlistTitle)
+{
+    QString title = item[QStringLiteral("title")].toString();
+    if (!playlistTitle.isEmpty() && playlistTitle != title)
+    {
+        title = title.isEmpty() ? playlistTitle : playlistTitle + QStringLiteral(" - ") + title;
+    }
+    result.title = title;
 
     // Get all available videos
-    QJsonArray formats = root[QStringLiteral("formats")].toArray();
+    QJsonArray formats = item[QStringLiteral("formats")].toArray();
     QJsonArray videos;
     Stream bestMp4Audio, bestWebmAudio;
-    int bestMp4AudioAsr = 0;
-    int bestWebmAudioAsr = 0;
+    double bestMp4AudioScore = -1;
+    double bestWebmAudioScore = -1;
 
     for (const auto &format : formats)
     {
-        QJsonObject item = format.toObject();
+        QJsonObject formatObj = format.toObject();
 
         // DASH Audio
-        if (item[QStringLiteral("vcodec")].toString() == QStringLiteral("none"))
+        if (formatObj[QStringLiteral("vcodec")].toString() == QStringLiteral("none"))
         {
-            const QString ext = item[QStringLiteral("ext")].toString();
-            const int asr = item[QStringLiteral("asr")].toInt();
-            if (ext == QStringLiteral("webm") && asr > bestWebmAudioAsr)
+            const QString ext = formatObj[QStringLiteral("ext")].toString();
+            const double score = audioScore(formatObj);
+            if (ext == QStringLiteral("webm") && score > bestWebmAudioScore)
             {
-                convertToStream(item, bestWebmAudio);
-                bestWebmAudioAsr = asr;
+                convertToStream(formatObj, bestWebmAudio);
+                bestWebmAudioScore = score;
             }
-            else if (ext == QStringLiteral("m4a") && asr > bestMp4AudioAsr)
+            else if (ext == QStringLiteral("m4a") && score > bestMp4AudioScore)
             {
-                convertToStream(item, bestMp4Audio);
-                bestMp4AudioAsr = asr;
+                convertToStream(formatObj, bestMp4Audio);
+                bestMp4AudioScore = score;
             }
         }
         // Videos
         else
         {
-            QString formatName = QStringLiteral("%1 (%2)").arg(item[QStringLiteral("format")].toString(), item[QStringLiteral("ext")].toString());
-            result.stream_types << formatName;
-            videos << item;
+            videos << formatObj;
         }
     }
 
     // Fill stream infos
     for (const auto &video : videos)
     {
-        QJsonObject item = video.toObject();
+        QJsonObject videoObj = video.toObject();
         Stream stream;
-        convertToStream(item, stream);
+        convertToStream(videoObj, stream);
 
         // Video has no audio track? => Dash video, audio in seperate file
-        if (item[QStringLiteral("acodec")] == QStringLiteral("none"))
+        if (videoObj[QStringLiteral("acodec")] == QStringLiteral("none"))
         {
-            if (stream.container == QStringLiteral("webm") && bestWebmAudioAsr > 0)
+            if (stream.container == QStringLiteral("webm") && bestWebmAudioScore >= 0)
             {
                 stream.is_dash = true;
                 stream.urls << bestWebmAudio.urls[0];
             }
-            else if (stream.container == QStringLiteral("mp4") && bestWebmAudioAsr > 0)
+            else if (stream.container == QStringLiteral("mp4") && bestMp4AudioScore >= 0)
             {
                 stream.is_dash = true;
                 stream.urls << bestMp4Audio.urls[0];
@@ -152,16 +236,17 @@ void ParserYtdlp::parseOutput()
                 continue;
             }
         }
+        result.stream_types << QStringLiteral("%1 (%2)").arg(videoObj[QStringLiteral("format")].toString(), videoObj[QStringLiteral("ext")].toString());
         result.streams << stream;
     }
 
     // Add audio only options
-    if (bestWebmAudioAsr > 0)
+    if (bestWebmAudioScore >= 0)
     {
         result.stream_types << tr("Audio only (webm)");
         result.streams << bestWebmAudio;
     }
-    if (bestMp4AudioAsr > 0)
+    if (bestMp4AudioScore >= 0)
     {
         result.stream_types << tr("Audio only (m4a)");
         result.streams << bestMp4Audio;

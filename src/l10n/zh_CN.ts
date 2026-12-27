@@ -147,9 +147,16 @@
         <location filename="../parserBase.cpp" line="139"/>
         <source>Parse failed!
 URL: %1
+Error: %2
+Please try updating yt-dlp.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Parse failed!
+URL: %1
 
 Please try updating yt-dlp.</source>
-        <translation type="unfinished">解析失败！
+        <translation type="obsolete">解析失败！
 URL: %1
 
 请尝试更新 yt-dlp。</translation>
@@ -173,12 +180,17 @@ URL: %1
         <translation type="unfinished">其他视频正在解析中。</translation>
     </message>
     <message>
-        <location filename="../parserYtdlp.cpp" line="161"/>
+        <location filename="../parserYtdlp.cpp" line="143"/>
+        <source>The playlist has no playable videos.</source>
+        <translation type="unfinished">播放列表中没有可播放的视频。</translation>
+    </message>
+    <message>
+        <location filename="../parserYtdlp.cpp" line="246"/>
         <source>Audio only (webm)</source>
         <translation type="unfinished">仅音频（webm）</translation>
     </message>
     <message>
-        <location filename="../parserYtdlp.cpp" line="166"/>
+        <location filename="../parserYtdlp.cpp" line="251"/>
         <source>Audio only (m4a)</source>
         <translation type="unfinished">仅音频（m4a）</translation>
     </message>

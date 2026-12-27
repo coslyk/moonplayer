@@ -21,8 +21,8 @@ import com.github.coslyk.moonplayer 1.0
 Dialog {
     id: messageDialog
     
-    width: 400
-    height: 150
+    width: 450
+    height: 300
     standardButtons: Dialog.Ok
 
     Label {

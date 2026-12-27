@@ -44,5 +44,10 @@ void Dialogs::selectionDialog(const QString &title, const QStringList& items, st
 
 void Dialogs::selectionCallback(int index, bool checked)
 {
-    m_selectionCb(index, checked);
+    // Move out first: the callback may open another selection dialog,
+    // which replaces m_selectionCb while this one is still running.
+    auto callback = std::move(m_selectionCb);
+    m_selectionCb = nullptr;
+    if (callback)
+        callback(index, checked);
 }
