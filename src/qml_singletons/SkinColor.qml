@@ -22,7 +22,7 @@ QtObject {
     // Palette object
     property var sysPalette: SystemPalette { colorGroup: SystemPalette.Active }
 
-    // theme from settings, 0 == Classic, 1 == Material, 2 == Win10
+    // theme from settings, 0 == Classic, 1 == Material, 2 == Win10, 3 == Win11
     property int theme: 1
 
     // Color scheme setting, matches Qt::ColorScheme:
@@ -51,16 +51,24 @@ QtObject {
     property color minButton: "#53cb43"
 
     // Colors for controlbar and sidebar
-    property color controlbar: theme === 0 ? sysPalette.window : darkMode ? "#d0303030" : "#d0e0e0e0"
-    property color sidebar: theme === 0 ? sysPalette.window : darkMode ? "#f0303030" : "#f0e0e0e0"
+    property color controlbar: theme === 3 ? (darkMode ? "#d02b2b2b" : "#d0f9f9f9")
+                               : theme === 0 ? sysPalette.window
+                               : darkMode ? "#d0303030" : "#d0e0e0e0"
+    property color sidebar: theme === 3 ? (darkMode ? "#f02b2b2b" : "#f0f9f9f9")
+                            : theme === 0 ? sysPalette.window
+                            : darkMode ? "#f0303030" : "#f0e0e0e0"
 
     // Colors for window background
-    property color windowBackground: darkMode || theme === 0 ? "black" : "#fafafa"
+    property color windowBackground: theme === 3 ? (darkMode ? "#202020" : "#f3f3f3")
+                                     : darkMode || theme === 0 ? "black" : "#fafafa"
 
     // Colors for listView
-    property color listItemHovered: darkMode ? "#888888" : "#eeeeee"
-    property color listItemSelected: darkMode ? "steelblue" : "lightsteelblue"
-    property color listItemCurrentActive: darkMode ? "grey" : "lightgrey"
+    property color listItemHovered: theme === 3 ? (darkMode ? "#2e2e2e" : "#eaeaea")
+                                    : darkMode ? "#888888" : "#eeeeee"
+    property color listItemSelected: theme === 3 ? (darkMode ? "#0078d4" : "#cce4f7")
+                                   : darkMode ? "steelblue" : "lightsteelblue"
+    property color listItemCurrentActive: theme === 3 ? (darkMode ? "#3a3a3a" : "#e5e5e5")
+                                         : darkMode ? "grey" : "lightgrey"
 
     // Colors for file dialog
     property color fileItem: darkMode ? "grey" : "lightgrey"

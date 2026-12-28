@@ -22,9 +22,11 @@ import com.github.coslyk.moonplayer 1.0
 Dialog {
     id: openUrlDialog
     width: 350
-    height: 210
+    height: isWin11UI ? 250 : 210
     title: qsTr("Enter URL to parse")
     standardButtons: Dialog.Ok | Dialog.Cancel
+
+    property bool isWin11UI: Utils.environmentVariable("QT_QUICK_CONTROLS_STYLE") == "FluentWinUI3"
 
     property alias url: openUrlInput.text
 

@@ -21,9 +21,10 @@ import QtQuick.Layouts
 import com.github.coslyk.moonplayer
 
 ColumnLayout {
-    
+
     property MpvObject mpvObject: null
     property var blockWords: []
+    property bool isWin11UI: Utils.environmentVariable("QT_QUICK_CONTROLS_STYLE") == "FluentWinUI3"
 
     // Subtitles
     Label {
@@ -40,16 +41,20 @@ ColumnLayout {
 
     Label { text: qsTr("Track:") }
     RowLayout {
+        Layout.fillWidth: isWin11UI
         ComboBox {
             id: subComboBox
             model: mpvObject.subtitles
+            Layout.fillWidth: isWin11UI
         }
         Button {
             text: qsTr("Set")
+            Layout.fillWidth: isWin11UI
             onClicked: mpv.setProperty("sid", subComboBox.currentIndex)
         }
         Button {
             text: qsTr("Add")
+            Layout.fillWidth: isWin11UI
             onClicked: addSubtitleDialog.open()
         }
     }
@@ -112,6 +117,7 @@ ColumnLayout {
 
     GridLayout {
         columns: 2
+        Layout.fillWidth: isWin11UI
 
         TextField {
             id: blockWordInput

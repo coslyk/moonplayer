@@ -105,6 +105,10 @@ int main(int argc, char *argv[])
         case 2:  // Win10
         qputenv("QT_QUICK_CONTROLS_STYLE", QByteArrayLiteral("Universal"));
         break;
+
+        case 3:  // Win11
+        qputenv("QT_QUICK_CONTROLS_STYLE", QByteArrayLiteral("FluentWinUI3"));
+        break;
     }
 
     // Apply color scheme to the platform (native title bar and palette).

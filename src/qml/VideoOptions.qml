@@ -24,6 +24,7 @@ ScrollView {
     
     property MpvObject mpvObject: null
     property bool isMaterialUI: Utils.environmentVariable("QT_QUICK_CONTROLS_STYLE") == "Material"
+    property bool isWin11UI: Utils.environmentVariable("QT_QUICK_CONTROLS_STYLE") == "FluentWinUI3"
     clip: true
 
     // Common configuration of equalizer sliders
@@ -113,12 +114,13 @@ ScrollView {
         GridLayout {
             columns: 3
             rowSpacing: isMaterialUI ? -5 : 5
-            Button { text: qsTr("Default"); onClicked: mpvObject.setProperty("video-aspect", 0) }
-            Button { text: "4:3"; onClicked: mpvObject.setProperty("video-aspect", 4 / 3) }
-            Button { text: "16:9"; onClicked: mpvObject.setProperty("video-aspect", 16 / 9) }
-            Button { text: "16:10"; onClicked: mpvObject.setProperty("video-aspect", 16 / 10) }
-            Button { text: "1.85:1"; onClicked: mpvObject.setProperty("video-aspect", 1.85) }
-            Button { text: "2.35:1"; onClicked: mpvObject.setProperty("video-aspect", 2.35) }
+            Layout.fillWidth: isWin11UI
+            Button { text: qsTr("Default"); Layout.fillWidth: isWin11UI; onClicked: mpvObject.setProperty("video-aspect", 0) }
+            Button { text: "4:3"; Layout.fillWidth: isWin11UI; onClicked: mpvObject.setProperty("video-aspect", 4 / 3) }
+            Button { text: "16:9"; Layout.fillWidth: isWin11UI; onClicked: mpvObject.setProperty("video-aspect", 16 / 9) }
+            Button { text: "16:10"; Layout.fillWidth: isWin11UI; onClicked: mpvObject.setProperty("video-aspect", 16 / 10) }
+            Button { text: "1.85:1"; Layout.fillWidth: isWin11UI; onClicked: mpvObject.setProperty("video-aspect", 1.85) }
+            Button { text: "2.35:1"; Layout.fillWidth: isWin11UI; onClicked: mpvObject.setProperty("video-aspect", 2.35) }
         }
 
         // Speed
@@ -130,12 +132,13 @@ ScrollView {
         GridLayout {
             columns: 3
             rowSpacing: isMaterialUI ? -5 : 5
-            Button { text: "0.5x"; onClicked: mpvObject.setProperty("speed", 0.5) }
-            Button { text: "0.75x"; onClicked: mpvObject.setProperty("speed", 0.75) }
-            Button { text: "1x"; onClicked: mpvObject.setProperty("speed", 1) }
-            Button { text: "1.25x"; onClicked: mpvObject.setProperty("speed", 1.25) }
-            Button { text: "1.5x"; onClicked: mpvObject.setProperty("speed", 1.5) }
-            Button { text: "2x"; onClicked: mpvObject.setProperty("speed", 2) }
+            Layout.fillWidth: isWin11UI
+            Button { text: "0.5x"; Layout.fillWidth: isWin11UI; onClicked: mpvObject.setProperty("speed", 0.5) }
+            Button { text: "0.75x"; Layout.fillWidth: isWin11UI; onClicked: mpvObject.setProperty("speed", 0.75) }
+            Button { text: "1x"; Layout.fillWidth: isWin11UI; onClicked: mpvObject.setProperty("speed", 1) }
+            Button { text: "1.25x"; Layout.fillWidth: isWin11UI; onClicked: mpvObject.setProperty("speed", 1.25) }
+            Button { text: "1.5x"; Layout.fillWidth: isWin11UI; onClicked: mpvObject.setProperty("speed", 1.5) }
+            Button { text: "2x"; Layout.fillWidth: isWin11UI; onClicked: mpvObject.setProperty("speed", 2) }
         }
 
         // Audio

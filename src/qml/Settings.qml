@@ -114,7 +114,10 @@ Item {
             Label { text: qsTr("Theme") + " (*):" }
             ComboBox {
                 id: themeComboBox
-                model: [ "Classic", "Material", "Win10" ]
+                // FluentWinUI3 is a Windows 11 style and may be missing from
+                // Linux distributions' Qt Quick Controls packages.
+                model: Qt.platform.os === "windows" ? [ "Classic", "Material", "Win10", "Win11" ]
+                                                    : [ "Classic", "Material", "Win10" ]
                 currentIndex: 1
             }
 

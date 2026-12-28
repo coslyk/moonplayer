@@ -22,6 +22,8 @@ import com.github.coslyk.moonplayer
 Item {
     id: playlist
 
+    property bool isWin11UI: Utils.environmentVariable("QT_QUICK_CONTROLS_STYLE") == "FluentWinUI3"
+
     signal openFileRequested()
     signal openUrlRequested()
 
@@ -72,6 +74,7 @@ Item {
         Button {
             id: addButton
             text: qsTr("Add")
+            Layout.fillWidth: isWin11UI
             onClicked: {
                 addMenu.x = addButton.x
                 addMenu.y = addButton.y - addMenu.height
@@ -82,12 +85,14 @@ Item {
         Button {
             id: delButton
             text: qsTr("Del")
+            Layout.fillWidth: isWin11UI
             onClicked: PlaylistModel.removeItem(listView.currentIndex)
         }
 
         Button {
             id: clearButton
             text: qsTr("Clear")
+            Layout.fillWidth: isWin11UI
             onClicked: PlaylistModel.clear()
         }
     }
