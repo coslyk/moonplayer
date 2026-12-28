@@ -88,7 +88,6 @@ Window
         sidebar: sidebar
         titlebar: titlebar
         window: window
-        onPlayPauseRequested: togglePlayPause()
     }
 
     // Update yt-dlp dialog

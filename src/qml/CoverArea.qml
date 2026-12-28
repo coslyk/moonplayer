@@ -36,8 +36,6 @@ MouseArea {
     property bool moveable: false
     property bool isMaterialUI: Utils.environmentVariable("QT_QUICK_CONTROLS_STYLE") == "Material"
 
-    signal playPauseRequested()
-
     hoverEnabled: true
     acceptedButtons: Qt.LeftButton | Qt.RightButton
 
@@ -52,18 +50,6 @@ MouseArea {
                 sidebar.visible = false;
                 return;
             }
-
-            // Ignore clicks on sidebar, titlebar and controlbar
-            if (inSidebar ||
-                (titlebar.visible && titlebar.contains(titlebar.mapFromItem(mouseArea, mouse.x, mouse.y))) ||
-                (controlbar.visible && controlbar.contains(controlbar.mapFromItem(mouseArea, mouse.x, mouse.y))))
-            {
-                return;
-            }
-
-            // Toggle play/pause after the double-click interval expires,
-            // so that a double click only toggles fullscreen
-            singleClickTimer.restart();
         }
 
         // Show context menu
@@ -77,8 +63,6 @@ MouseArea {
 
     // Enter/exit fullscreen
     onDoubleClicked: {
-        singleClickTimer.stop();
-
         if (window.visibility == Window.FullScreen) {
             window.showNormal();
         } else {
@@ -87,13 +71,6 @@ MouseArea {
 
         // macOS fix
         moveable = false;
-    }
-
-    // Single click timer
-    Timer {
-        id: singleClickTimer
-        interval: Utils.mouseDoubleClickInterval()
-        onTriggered: playPauseRequested()
     }
 
     // Mouse pressed
